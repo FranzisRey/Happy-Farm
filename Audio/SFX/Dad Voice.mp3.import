@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bhkrwgk0k8avj"
+path="res://.godot/imported/Dad Voice.mp3-a467877b7abf51e008bbd6d21150b205.mp3str"
+
+[deps]
+
+source_file="res://Audio/SFX/Dad Voice.mp3"
+dest_files=["res://.godot/imported/Dad Voice.mp3-a467877b7abf51e008bbd6d21150b205.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

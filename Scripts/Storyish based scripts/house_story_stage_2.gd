@@ -6,6 +6,14 @@ extends Node2D
 @onready var player = $"../Player"
 @onready var player_is_close = $"Sit Down/PlayerIsClose"
 @onready var sit_down = $"Sit Down"
+
+@onready var p_glass = $PGlass
+@onready var s_plate = $SPlate
+@onready var s_glass = $SGlass
+@onready var d_plate = $DPlate
+@onready var d_glass = $DGlass
+@onready var bowl = $Bowl
+
 var tryingToLeave = false
 
 var StoryStage2MainCutscene = false
@@ -30,7 +38,6 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	print(dialogue)
 	if GameManager.StoryStage == 2:
 		no_leaving.monitoring = true
 		player_is_close.monitoring = true
@@ -46,15 +53,16 @@ func _process(delta):
 					2:
 						GameManager.SetDialog("Pero handa na naman ang tanghalian, sumabay ka na lang sa amin.", true, 1, GameManager._1_sister_calm_nohat, 2) # sis 1
 					3:
+						dialWait = false
 						sister.hat.play("Down")
 						sister.body.play("Down")
 						sister.arm.play("Down")
 						GameManager.SetDialog()
 						await get_tree().create_timer(.5).timeout
-						dialWait = false
 						GameManager.SetDialog()
 						GameManager.PlayBlackAnim(0)
 						await get_tree().create_timer(2).timeout
+						OffsetSpriteBy(1)
 						GameManager.PlayBlackAnim(1)
 						await get_tree().create_timer(1).timeout
 						GameManager.SetDialog("Anak, salamat at dumating ka para matulungan kami, pasensya na lang sa abala.", true, 1, GameManager._2_dad_confused_nohat, 3) # dad 2
@@ -124,17 +132,25 @@ func _process(delta):
 		if tryingToLeave && Input.is_action_just_pressed("LMB") && !GameManager.TextSlowShowing:
 			tryingToLeave = false
 			GameManager.InCutscene = false
-			GameManager.SetDialog("", false, 0, "", -1)
+			GameManager.SetDialog()
 		
 		if no_leaving.has_overlapping_bodies() && !GameManager.InCutscene:
-			GameManager.SetDialog("Kuya, saan ka pupunta?", true, 0, "", 3)
-			tryingToLeave = true
 			GameManager.InCutscene = true
+			GameManager.SetDialog("Kuya, saan ka pupunta?", 1, 1, GameManager._2_sister_confused_nohat, 2)
+			tryingToLeave = true
 			player.position.y = -90
+			
 			print("1")
 		
 	pass
 
+func OffsetSpriteBy(__offset):
+	p_glass.frame += __offset
+	s_plate.frame += __offset
+	s_glass.frame += __offset
+	d_plate.frame += __offset
+	d_glass.frame += __offset
+	bowl.frame += __offset
 
 func _on_sit_down_button_down():
 	

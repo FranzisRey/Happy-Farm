@@ -336,6 +336,5 @@ animation = &"Down"
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1724820537]
 zoom = Vector2(4, 4)
-process_callback = 0
 position_smoothing_speed = 10.0
 script = ExtResource("3_6t5aa")

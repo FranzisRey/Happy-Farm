@@ -7,10 +7,10 @@ extends Node2D
 @onready var player_door_2 = $"Player Door/Player Door 2"
 @onready var room_trans = $"Player Door/Room Trans"
 @onready var player = $Player
-
 @onready var bathroom_room_cam = $Bathroom/Camera2D
 @onready var bathroom_door_1 = $"Bathroom Door/Bathroom Door 1"
 @onready var bathroom_door_2 = $"Bathroom Door/Bathroom Door 2"
+@onready var bathroom_trans = $"Bathroom Door/Bathroom Trans"
 @onready var exit = $"Main Door/Exit"
 var dialWait = true
 
@@ -24,7 +24,7 @@ func _ready():
 		HousePart = 1
 		player.canMove = false
 		dialogueStage = 1
-		GameManager.SetDialog("Z ZzZZ zZZzZZ Z............", true, 0, "", 6) # player
+		GameManager.SetDialog("Z ZzZZ zZZzZZ Z............", true, 0, GameManager._1_player_calm_nohat, 6) # player
 	elif GameManager.StoryStage == 2:
 		HousePart = 1
 		GameManager.PlayBlackAnim(1)
@@ -43,7 +43,7 @@ func _process(delta):
 				dialogueStage += 1
 				match(dialogueStage):
 					2:
-						GameManager.SetDialog("............", true, 0, "", 6) # player
+						GameManager.SetDialog("............", true, 0, GameManager._1_player_calm_nohat, 6) # player
 					
 					
 					3:
@@ -80,6 +80,8 @@ func _process(delta):
 		player.enabledLol = false
 		if HousePart == 1:
 			player_room_cam.enabled = true
+		elif  HousePart == 2:
+			bathroom_room_cam.enabled = true
 		
 	
 	#Players Room
@@ -98,11 +100,20 @@ func _process(delta):
 		$Player/Camera.position_smoothing_enabled = true
 	#Bathroom
 	if bathroom_door_1.get_overlapping_bodies().size() >= 1:
-		player.position = Vector2(672, -180)
+		GameManager.PlayBlackAnim(0)
+		bathroom_trans.play("To_Bathroom")
+		await get_tree().create_timer(.15, false).timeout
+		GameManager.PlayBlackAnim(1)
 	if  bathroom_door_2.get_overlapping_bodies().size() >= 1:
-		player.position = Vector2(304, -190)
+		$Player/Camera.position_smoothing_enabled = false
+		bathroom_trans.play("From_Bathroom")
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(0.10, false).timeout
+		GameManager.PlayBlackAnim(1)
+		await get_tree().create_timer(0.05, false).timeout
+		$Player/Camera.position_smoothing_enabled = true
 	
 	
-	if exit.get_overlapping_bodies().size() >= 1:
+	if exit.get_overlapping_bodies().size() >= 1 && !(GameManager.StoryStage == 2 || GameManager.StoryStage == 12):
 		GameManager.ChangeToPlace(1,1)
 	pass

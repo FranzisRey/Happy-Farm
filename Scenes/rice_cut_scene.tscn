@@ -79,15 +79,6 @@ shader = ExtResource("4_3t7vw")
 shader_parameter/speed = 1.0
 shader_parameter/wavesize = 0.05
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ki4j"]
-resource_local_to_scene = true
-shader = ExtResource("4_jvxu6")
-shader_parameter/slope = 0.0
-shader_parameter/offset = 32.0
-shader_parameter/colorThing = Color(1, 1, 1, 1)
-shader_parameter/strength = 1.0
-shader_parameter/isGray = false
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j0yb4"]
 resource_local_to_scene = true
 shader = ExtResource("4_jvxu6")
@@ -152,6 +143,15 @@ shader_parameter/strength = 1.0
 shader_parameter/isGray = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xsfmj"]
+resource_local_to_scene = true
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5p22u"]
 resource_local_to_scene = true
 shader = ExtResource("4_jvxu6")
 shader_parameter/slope = 0.0
@@ -297,38 +297,38 @@ frame = 1
 position = Vector2(-128, 16)
 
 [node name="Rice crop 1" parent="Rice field" unique_id=1199876418 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_0ki4j")
+material = SubResource("ShaderMaterial_j0yb4")
 
 [node name="Rice crop 2" parent="Rice field" unique_id=1349931400 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_j0yb4")
+material = SubResource("ShaderMaterial_a03kw")
 position = Vector2(32, 0)
 
 [node name="Rice crop 3" parent="Rice field" unique_id=1741565790 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_a03kw")
+material = SubResource("ShaderMaterial_u06vv")
 position = Vector2(65, 0)
 
 [node name="Rice crop 4" parent="Rice field" unique_id=997306203 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_u06vv")
+material = SubResource("ShaderMaterial_20wo5")
 position = Vector2(97, 0)
 
 [node name="Rice crop 5" parent="Rice field" unique_id=89362020 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_20wo5")
+material = SubResource("ShaderMaterial_7t2s6")
 position = Vector2(128, 0)
 
 [node name="Rice crop 6" parent="Rice field" unique_id=343247909 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_7t2s6")
+material = SubResource("ShaderMaterial_d3ftn")
 position = Vector2(160, 0)
 
 [node name="Rice crop 7" parent="Rice field" unique_id=818201561 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_d3ftn")
+material = SubResource("ShaderMaterial_iepbl")
 position = Vector2(193, 0)
 
 [node name="Rice crop 8" parent="Rice field" unique_id=558165593 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_iepbl")
+material = SubResource("ShaderMaterial_xsfmj")
 position = Vector2(225, 0)
 
 [node name="Rice crop 9" parent="Rice field" unique_id=855930820 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_xsfmj")
+material = SubResource("ShaderMaterial_5p22u")
 position = Vector2(256, 0)
 
 [node name="Mouse Manager" type="Node2D" parent="." unique_id=2040694741]

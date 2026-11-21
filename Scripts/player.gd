@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 5000.0
+var SPEED = 5000.0
 var animationFrame = 0
 var dia = 1
 
@@ -17,6 +17,7 @@ func _ready():
 	if GameManager.saved_player_pos.is_finite() && get_tree().current_scene.name == "Main Farm":
 		position = GameManager.saved_player_pos
 	if get_tree().current_scene.name != "Main Farm":
+		SPEED = 4900
 		hatSprite.visible = false
 		
 	if (GameManager.StoryStage == 1 || GameManager.StoryStage == 2) && get_tree().current_scene.name != "Main Farm":
@@ -78,13 +79,10 @@ func _physics_process(delta):
 		armSprite.stop()
 		hatSprite.stop()
 		animationFrame = 0
-	if velocity == Vector2(0,0):
-		global_position.x = round(global_position.x)
-		global_position.y = round(global_position.y)
+		
 	#$Camera.global_position.x = roundi($Camera.global_position.x)
 	#$Camera.global_position.y = roundi($Camera.global_position.y)
 	#$Camera.global_position.x = round(global_position.x)
 	#$Camera.global_position.y = round(global_position.y)
-	print(get_real_velocity())
 	move_and_slide()
 	

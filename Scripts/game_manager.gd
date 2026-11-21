@@ -22,7 +22,7 @@ var MinTimeLoadStart: bool = false
 var isPaused = false
 signal GotPaused
 signal GotUnpaused
-
+var InTransition = false
 
 
 
@@ -49,9 +49,9 @@ const _8_player_stupidface = "res://Sprites/Player png faces/8Player_stupidface.
 #sister faces
 const _1_sister_calm_nohat = "res://Sprites/Sister png faces/1SisterEllia_Calm(nohat).png"
 const _1_sister_calm = "res://Sprites/Sister png faces/1SisterEllia_Calm.png"
-const _2_sister_confused_nohat = "res://Sprites/Sister png faces/2SisterEllia_Confusednohat).png"
-const _3_sister_angry_nohat = "res://Sprites/Sister png faces/3SisterEllia_Angry(nohat).png"
+const _2_sister_confused_nohat = "res://Sprites/Sister png faces/2SisterEllia_Confused(nohat).png"
 const _2_sister_confused = "res://Sprites/Sister png faces/2SisterEllia_Confused.png"
+const _3_sister_angry_nohat = "res://Sprites/Sister png faces/3SisterEllia_Angry(nohat).png"
 const _3_sister_angry = "res://Sprites/Sister png faces/3SisterEllia_Angry.png"
 const _4_sister_annoyed_nohat = "res://Sprites/Sister png faces/4SisterEllia_Annoyed(nohat).png"
 const _4_sister_annoyed = "res://Sprites/Sister png faces/4SisterEllia_Annoyed.png"
@@ -72,6 +72,8 @@ const _5_dad_sad_nohat = "res://Sprites/Father png faces/5Father_Sad(nohat).png"
 const _5_dad_sad = "res://Sprites/Father png faces/5Father_Sad.png"
 const _6_dad_joyful_nohat = "res://Sprites/Father png faces/6Father_Joyful(nohat).png"
 const _6_dad_joyful = "res://Sprites/Father png faces/6Father_Joyful.png"
+
+var characterVoice = -1
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	Input.set_custom_mouse_cursor(load("res://Sprites/Suckle.png"), Input.CURSOR_CROSS)
@@ -97,11 +99,12 @@ func _process(delta):
 		print("nah")
 		isPaused = false
 		get_tree().paused = false
+	if get_tree().current_scene.name != "Main Farm" && !$RoamingOutdoorMusic.playing:
+		$RoamingOutdoorMusic.play()
 	
 	
 	
-	
-	
+	print(InTransition)
 	
 	
 	
@@ -114,6 +117,13 @@ func _process(delta):
 		if $WhenComma.is_stopped() && $WhenDot.is_stopped():
 			TextShowingTime += 1
 		if TextShowingTime >= TextShowSpeed:
+			if label.text[label.visible_characters-1] != "," || label.text[label.visible_characters-1] != ". ":
+				if characterVoice == 1:
+					$PlayerVoice.play()
+				elif characterVoice == 2:
+					$SisterVoice.play()
+				elif characterVoice == 3:
+					$DadVoice.play()
 			label.visible_characters += 1
 			TextShowingTime = 0
 			if label.text[label.visible_characters-1] == ",":
@@ -122,6 +132,7 @@ func _process(delta):
 				$WhenDot.start()
 		if label.visible_ratio >= 1:
 			TextIsFinsihed.emit()
+			characterVoice = -1
 			TextSlowShowing = false
 			
 		if TextShowSpeed == -1:
@@ -133,6 +144,7 @@ func _process(delta):
 		var status = ResourceLoader.load_threaded_get_status(scene_path, progress)
 		if status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED && $MinTimeLoad.is_stopped():
 			var packed_scene = ResourceLoader.load_threaded_get(scene_path)
+			InTransition = false
 			get_tree().change_scene_to_packed(packed_scene)
 			if ifFadedIn:
 				PlayBlackAnim(1)
@@ -143,7 +155,7 @@ func _process(delta):
 			MinTimeLoadStart = false
 			
 	pass
-	
+	print(characterVoice)
 	
 	
 	
@@ -159,6 +171,7 @@ func PlayBlackAnim(id:int):
 		
 # this is for doors and the minigames
 func ChangeToPlace(id:int, index:int):
+	InTransition = true
 	if !MinTimeLoadStart:
 		$MinTimeLoad.start()
 		MinTimeLoadStart = true
@@ -178,6 +191,7 @@ func ChangeToPlace(id:int, index:int):
 			
 func ChangeSceneNormal(path:String, ifFadeIn:bool = true):
 	ifFadedIn = ifFadeIn
+	InTransition = true
 	if !MinTimeLoadStart:
 		$MinTimeLoad.start()
 		MinTimeLoadStart = true
@@ -189,6 +203,15 @@ func ChangeSceneNormal(path:String, ifFadeIn:bool = true):
 # x is where the dialog is, y is where the dialog is
 #type = 0 is no icon, type = 1 has icon
 func SetDialog(text:String = "", ifVisible:bool = false, type:int = 0, pfp:String = "", spd:int = -1):
+	print(pfp)
+	if pfp.contains("Player"):
+		characterVoice = 1
+	elif pfp.contains("Sister"):
+		characterVoice = 2
+	elif pfp.contains("Father"):
+		characterVoice = 3
+	else:
+		characterVoice = -1
 	if !TextSlowShowing:
 		label.visible_characters = 0
 	if ifVisible:
@@ -198,6 +221,8 @@ func SetDialog(text:String = "", ifVisible:bool = false, type:int = 0, pfp:Strin
 	label.text = text
 	icon.visible = type
 	icon_bg.visible = type
+	$CanvasLayer/DialogBox/Polygon2D2.visible = type
+	$CanvasLayer/DialogBox/Polygon2D.visible = type
 	icon.texture = load(pfp)
 	dialog_box.visible = ifVisible
 	return false
