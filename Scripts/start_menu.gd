@@ -54,4 +54,8 @@ func _on_button_button_down():
 		GameManager.PlayBlackAnim(0)
 		await get_tree().create_timer(.75).timeout
 		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+	elif GameManager.StoryStage == 13:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
 	pass # Replace with function body.

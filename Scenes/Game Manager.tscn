@@ -9,6 +9,9 @@
 [ext_resource type="AudioStream" uid="uid://3ut780cbg5cw" path="res://Audio/SFX/Sister Voice.mp3" id="7_lrqlk"]
 [ext_resource type="AudioStream" uid="uid://d3cnjbnrvve6v" path="res://Audio/Music/roaming_outdoor music.mp3" id="7_qdbl6"]
 [ext_resource type="AudioStream" uid="uid://bhkrwgk0k8avj" path="res://Audio/SFX/Dad Voice.mp3" id="8_7t4xj"]
+[ext_resource type="AudioStream" uid="uid://bdkyvjjqjlp4s" path="res://Audio/Music/Indoor music.mp3" id="10_7t4xj"]
+[ext_resource type="AudioStream" uid="uid://b7h8cpw8te0b1" path="res://Audio/Music/Rice minigame music.mp3" id="11_qj0np"]
+[ext_resource type="AudioStream" uid="uid://7e5thidvvlnt" path="res://Audio/Music/Main Menu theme.mp3" id="12_4wgvy"]
 
 [sub_resource type="Animation" id="Animation_f1e5s"]
 resource_name = "From_black"
@@ -137,10 +140,16 @@ texture = ExtResource("3_f1e5s")
 centered = false
 region_rect = Rect2(0, 0, 48, 44)
 
-[node name="PauseThing" type="Label" parent="CanvasLayer" unique_id=1792875111]
-visible = false
-z_index = 300
+[node name="Pause Menu" type="Control" parent="CanvasLayer" unique_id=1007490735]
+layout_mode = 3
+anchors_preset = 0
 offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PauseThing" type="Label" parent="CanvasLayer/Pause Menu" unique_id=1792875111]
+z_index = 300
+layout_mode = 0
+offset_right = 47.0
 offset_bottom = 23.0
 text = "Pause"
 
@@ -166,9 +175,20 @@ bus = &"SFX"
 
 [node name="RoamingOutdoorMusic" type="AudioStreamPlayer" parent="." unique_id=1973521103]
 stream = ExtResource("7_qdbl6")
-volume_db = -10.0
 bus = &"Music"
 parameters/looping = true
+
+[node name="IndoorMusic" type="AudioStreamPlayer" parent="." unique_id=2105223895]
+stream = ExtResource("10_7t4xj")
+bus = &"Music"
+
+[node name="RiceMinigameMusic" type="AudioStreamPlayer" parent="." unique_id=1493164962]
+stream = ExtResource("11_qj0np")
+bus = &"Music"
+
+[node name="MainMenuTheme" type="AudioStreamPlayer" parent="." unique_id=1635151898]
+stream = ExtResource("12_4wgvy")
+bus = &"Music"
 
 [node name="MinTimeLoad" type="Timer" parent="." unique_id=689573082]
 wait_time = 0.2

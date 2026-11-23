@@ -30,6 +30,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	
 	#print(CutTotalRank)
 	if one_second_timer.is_stopped() && isCutStart && !cutIsDone:
 		$CanvasLayer/Control/Label.visible = true

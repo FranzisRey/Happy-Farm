@@ -20,10 +20,12 @@ var dialogueStage = -1
 func _ready():
 	
 	if GameManager.StoryStage == 1:
+		GameManager.noMusic = true
 		GameManager.InCutscene = 1
 		HousePart = 1
 		player.canMove = false
 		dialogueStage = 1
+		await get_tree().create_timer(2, false)
 		GameManager.SetDialog("Z ZzZZ zZZzZZ Z............", true, 0, GameManager._1_player_calm_nohat, 6) # player
 	elif GameManager.StoryStage == 2:
 		HousePart = 1
@@ -56,10 +58,11 @@ func _process(delta):
 						dialWait = true
 						
 					4:
-						GameManager.SetDialog("Gabi na and dating ko dito, pero nasa akin naman kung bakit.", true, 1, GameManager._1_player_calm_nohat, 3) # player 1
+						GameManager.SetDialog("Gabi na and dating ko dito, pero nasa akin naman kung bakit.", true, 1, GameManager._1_player_calm_nohat, 6) # player 1
 					5:
-						GameManager.SetDialog("Siguro nagtatanghalian na sila.", true, 1, GameManager._1_player_calm_nohat, 3) # player 1
+						GameManager.SetDialog("Siguro nagtatanghalian na sila.", true, 1, GameManager._1_player_calm_nohat, 6) # player 1
 					6:
+						GameManager.noMusic = false
 						dialogueStage = -1
 						GameManager.SetDialog()
 						player.canMove = true

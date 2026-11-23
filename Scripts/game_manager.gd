@@ -74,8 +74,27 @@ const _6_dad_joyful_nohat = "res://Sprites/Father png faces/6Father_Joyful(nohat
 const _6_dad_joyful = "res://Sprites/Father png faces/6Father_Joyful.png"
 
 var characterVoice = -1
+
+
+@onready var player_voice = $PlayerVoice
+@onready var sister_voice = $SisterVoice
+@onready var dad_voice = $DadVoice
+
+@onready var roaming_outdoor_music = $RoamingOutdoorMusic
+@onready var indoor_music = $IndoorMusic
+@onready var rice_minigame_music = $RiceMinigameMusic
+@onready var main_menu_theme = $MainMenuTheme
+
+@onready var pause_menu = $"CanvasLayer/Pause Menu"
+
+var _currentScene
+var _get_tree
+
+var noMusic = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	
+	pause_menu.visible = false
 	Input.set_custom_mouse_cursor(load("res://Sprites/Suckle.png"), Input.CURSOR_CROSS)
 	saved_player_pos = Vector2.INF
 	$SaveLoadManager.Load()
@@ -86,25 +105,44 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	_get_tree = get_tree()
+	_currentScene = _get_tree.current_scene
+	if noMusic:
+		StopAllMusic()
+	
 	# Pausing
-	if Input.is_action_just_pressed("ESC") && !isPaused && !get_tree().get_first_node_in_group("Cant Pause"):
+	if Input.is_action_just_pressed("ESC") && !isPaused && !_get_tree.get_first_node_in_group("Cant Pause"):
 		GotPaused.emit()
-		$CanvasLayer/PauseThing.visible = true
+		pause_menu.visible = true
 		print("pause")
 		isPaused = true
-		get_tree().paused = true
+		_get_tree.paused = true
 	elif Input.is_action_just_pressed("ESC") && isPaused:
 		GotUnpaused.emit()
-		$CanvasLayer/PauseThing.visible = false
+		pause_menu.visible = false
 		print("nah")
 		isPaused = false
-		get_tree().paused = false
-	if get_tree().current_scene.name != "Main Farm" && !$RoamingOutdoorMusic.playing:
-		$RoamingOutdoorMusic.play()
+		_get_tree.paused = false
+		
+	if _currentScene.is_in_group("Cant Pause"):
+		GotUnpaused.emit()
+		pause_menu.visible = false
+		print("nah")
+		isPaused = false
+		_get_tree.paused = false
+		
+	print(_currentScene.is_in_group("MiniGames"))
+	if _currentScene.name == "Main Farm" && !roaming_outdoor_music.playing && !noMusic && !InTransition:
+		roaming_outdoor_music.play()
+	elif _currentScene.name == "House" && !indoor_music.playing && !noMusic && !InTransition:
+		indoor_music.play()
+	elif _currentScene.is_in_group("MiniGames") && !rice_minigame_music.playing && !noMusic && !InTransition:
+		rice_minigame_music.play()
+	elif _currentScene.name == "Start Menu" && !main_menu_theme.playing && !noMusic && !InTransition:
+		main_menu_theme.play()
 	
 	
 	
-	print(InTransition)
 	
 	
 	
@@ -113,17 +151,17 @@ func _process(delta):
 	elif Input.is_action_just_pressed("F11"):
 		get_window().mode = Window.MODE_FULLSCREEN
 	
-	if TextSlowShowing && InCutscene && !get_tree().paused:
+	if TextSlowShowing && InCutscene && !_get_tree.paused:
 		if $WhenComma.is_stopped() && $WhenDot.is_stopped():
 			TextShowingTime += 1
 		if TextShowingTime >= TextShowSpeed:
 			if label.text[label.visible_characters-1] != "," || label.text[label.visible_characters-1] != ". ":
 				if characterVoice == 1:
-					$PlayerVoice.play()
+					player_voice.play()
 				elif characterVoice == 2:
-					$SisterVoice.play()
+					sister_voice.play()
 				elif characterVoice == 3:
-					$DadVoice.play()
+					dad_voice.play()
 			label.visible_characters += 1
 			TextShowingTime = 0
 			if label.text[label.visible_characters-1] == ",":
@@ -145,7 +183,7 @@ func _process(delta):
 		if status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED && $MinTimeLoad.is_stopped():
 			var packed_scene = ResourceLoader.load_threaded_get(scene_path)
 			InTransition = false
-			get_tree().change_scene_to_packed(packed_scene)
+			_get_tree.change_scene_to_packed(packed_scene)
 			if ifFadedIn:
 				PlayBlackAnim(1)
 			elif !ifFadedIn:
@@ -155,7 +193,6 @@ func _process(delta):
 			MinTimeLoadStart = false
 			
 	pass
-	print(characterVoice)
 	
 	
 	
@@ -171,6 +208,7 @@ func PlayBlackAnim(id:int):
 		
 # this is for doors and the minigames
 func ChangeToPlace(id:int, index:int):
+	StopAllMusic()
 	InTransition = true
 	if !MinTimeLoadStart:
 		$MinTimeLoad.start()
@@ -190,6 +228,7 @@ func ChangeToPlace(id:int, index:int):
 			pass
 			
 func ChangeSceneNormal(path:String, ifFadeIn:bool = true):
+	StopAllMusic()
 	ifFadedIn = ifFadeIn
 	InTransition = true
 	if !MinTimeLoadStart:
@@ -203,7 +242,6 @@ func ChangeSceneNormal(path:String, ifFadeIn:bool = true):
 # x is where the dialog is, y is where the dialog is
 #type = 0 is no icon, type = 1 has icon
 func SetDialog(text:String = "", ifVisible:bool = false, type:int = 0, pfp:String = "", spd:int = -1):
-	print(pfp)
 	if pfp.contains("Player"):
 		characterVoice = 1
 	elif pfp.contains("Sister"):
@@ -227,8 +265,14 @@ func SetDialog(text:String = "", ifVisible:bool = false, type:int = 0, pfp:Strin
 	dialog_box.visible = ifVisible
 	return false
 	
+func StopAllMusic():
+	roaming_outdoor_music.stop()
+	indoor_music.stop()
+	rice_minigame_music.stop()
+	main_menu_theme.stop()
+	
 func ResetScene():
 	PlayBlackAnim(0)
-	await get_tree().create_timer(.20, false).timeout
-	get_tree().reload_current_scene()
+	await _get_tree.create_timer(.20, false).timeout
+	_get_tree.reload_current_scene()
 	PlayBlackAnim(1)

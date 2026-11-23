@@ -17,7 +17,6 @@ func _ready():
 func _process(delta):
 	totalInBasket = BasketChecker.get_overlapping_bodies().size()
 	totalOnScreen = get_tree().get_node_count_in_group("Egg")
-	print(eggCount, " ", totalInBasket, " ", totalOnScreen)
 	if totalOnScreen <= eggCount - 3:
 		restart_button.visible = true
 		restart_button.disabled = false

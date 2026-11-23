@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://l3mvngv6ljeb" path="res://Scripts/start_menu.gd" id="1_vset1"]
 [ext_resource type="Script" uid="uid://4gqx6pijjw2p" path="res://Scripts/cameraZoomResetter.gd" id="2_u88ce"]
+[ext_resource type="Theme" uid="uid://dckpdjafn2qat" path="res://Fonts and Stuff/Baisc_theme.tres" id="3_u88ce"]
 
-[node name="Start Menu" type="Control" unique_id=1440210505]
+[node name="Start Menu" type="Control" unique_id=1440210505 groups=["Cant Pause"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +23,9 @@ layout_mode = 0
 offset_left = 135.0
 offset_top = 81.0
 offset_right = 181.0
-offset_bottom = 112.0
+offset_bottom = 105.0
+theme = ExtResource("3_u88ce")
+theme_override_font_sizes/font_size = 16
 text = "Start"
 
 [connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
