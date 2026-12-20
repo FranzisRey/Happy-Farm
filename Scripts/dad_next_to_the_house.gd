@@ -49,6 +49,7 @@ func _process(delta):
 
 
 func _on_talk_button_pressed():
+	GameManager.click.play()
 	if !inDial:
 		inDial = true
 		talk_button.visible = false

@@ -42,6 +42,7 @@ func _process(delta):
 	if GameManager.StoryStage == 1:
 		if dialogueStage != -1:
 			if Input.is_action_just_pressed("LMB") && !GameManager.TextSlowShowing && dialWait:
+				
 				dialogueStage += 1
 				match(dialogueStage):
 					2:
@@ -89,11 +90,13 @@ func _process(delta):
 	
 	#Players Room
 	if player_door_1.get_overlapping_bodies().size() >= 1:
+		GameManager.close_open.play()
 		GameManager.PlayBlackAnim(0)
 		room_trans.play("To_Player")
 		await get_tree().create_timer(0.15, false).timeout
 		GameManager.PlayBlackAnim(1)
 	if player_door_2.get_overlapping_bodies().size() >= 1:
+		GameManager.close_open.play()
 		$Player/Camera.position_smoothing_enabled = false
 		room_trans.play("From_Player")
 		GameManager.PlayBlackAnim(0)
@@ -103,11 +106,13 @@ func _process(delta):
 		$Player/Camera.position_smoothing_enabled = true
 	#Bathroom
 	if bathroom_door_1.get_overlapping_bodies().size() >= 1:
+		GameManager.close_open.play()
 		GameManager.PlayBlackAnim(0)
 		bathroom_trans.play("To_Bathroom")
 		await get_tree().create_timer(.15, false).timeout
 		GameManager.PlayBlackAnim(1)
 	if  bathroom_door_2.get_overlapping_bodies().size() >= 1:
+		GameManager.close_open.play()
 		$Player/Camera.position_smoothing_enabled = false
 		bathroom_trans.play("From_Bathroom")
 		GameManager.PlayBlackAnim(0)
@@ -117,6 +122,6 @@ func _process(delta):
 		$Player/Camera.position_smoothing_enabled = true
 	
 	
-	if exit.get_overlapping_bodies().size() >= 1 && !(GameManager.StoryStage == 2 || GameManager.StoryStage == 12):
+	if exit.get_overlapping_bodies().size() >= 1 && !(GameManager.StoryStage == 2 || GameManager.StoryStage == 12 || GameManager.StoryStage == 19):
 		GameManager.ChangeToPlace(1,1)
 	pass

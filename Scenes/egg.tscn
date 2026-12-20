@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dj18i1yca62xg" path="res://Scripts/egg_cracking.gd" id="1_jdgtd"]
 [ext_resource type="Texture2D" uid="uid://det5tddy3fqch" path="res://Sprites/Minigame stuff.png" id="2_1iuog"]
+[ext_resource type="AudioStream" uid="uid://cgxd153x6sk7r" path="res://Audio/SFX/egg cracc.mp3" id="3_85tk0"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vgq1g"]
 radius = 4.0
@@ -34,5 +35,8 @@ initial_velocity_max = 100.0
 texture = ExtResource("2_1iuog")
 region_enabled = true
 region_rect = Rect2(4, 2, 8, 12)
+
+[node name="EggCracc" type="AudioStreamPlayer" parent="." unique_id=746289867]
+stream = ExtResource("3_85tk0")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

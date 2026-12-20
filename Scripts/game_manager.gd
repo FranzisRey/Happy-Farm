@@ -24,6 +24,11 @@ signal GotPaused
 signal GotUnpaused
 var InTransition = false
 
+var music_bus := AudioServer.get_bus_index("Music")
+var sfx_bus := AudioServer.get_bus_index("SFX")
+
+var music_vol = 1.0
+var sfx_vol = 1.0
 
 
 var scene_loading
@@ -85,12 +90,20 @@ var characterVoice = -1
 @onready var rice_minigame_music = $RiceMinigameMusic
 @onready var main_menu_theme = $MainMenuTheme
 
+@onready var close_open = $CloseOpen
+
 @onready var pause_menu = $"CanvasLayer/Pause Menu"
 
 var _currentScene
 var _get_tree
 
 var noMusic = false
+
+@onready var click = $Click
+
+@onready var volume_sliders = $"CanvasLayer/Pause Menu/Volume Sliders"
+@onready var music_slider = $"CanvasLayer/Pause Menu/Volume Sliders/Music_Slider"
+@onready var sfx_slider = $"CanvasLayer/Pause Menu/Volume Sliders/SFX_Slider"
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	
@@ -98,13 +111,23 @@ func _ready():
 	Input.set_custom_mouse_cursor(load("res://Sprites/Suckle.png"), Input.CURSOR_CROSS)
 	saved_player_pos = Vector2.INF
 	$SaveLoadManager.Load()
+	music_slider.value = music_vol
+	sfx_slider.value = sfx_vol
 	get_window().content_scale_size = Vector2i(320, 180)
-	
+	pause_menu.connect("_continue_signal", ContinuePauseThing)
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	music_slider.editable = volume_sliders.visible
+	sfx_slider.editable = volume_sliders.visible
+	
+	music_vol = music_slider.value
+	sfx_vol = sfx_slider.value
+	
+	AudioServer.set_bus_volume_linear(music_bus, music_vol)
+	AudioServer.set_bus_volume_linear(sfx_bus, sfx_vol)
 	_get_tree = get_tree()
 	_currentScene = _get_tree.current_scene
 	if noMusic:
@@ -112,34 +135,43 @@ func _process(delta):
 	
 	# Pausing
 	if Input.is_action_just_pressed("ESC") && !isPaused && !_get_tree.get_first_node_in_group("Cant Pause"):
+		volume_sliders.visible = false
+		music_slider.value = music_vol
+		sfx_slider.value = sfx_vol
 		GotPaused.emit()
 		pause_menu.visible = true
 		print("pause")
 		isPaused = true
 		_get_tree.paused = true
 	elif Input.is_action_just_pressed("ESC") && isPaused:
+		
 		GotUnpaused.emit()
 		pause_menu.visible = false
 		print("nah")
 		isPaused = false
 		_get_tree.paused = false
-		
-	if _currentScene.is_in_group("Cant Pause"):
+			
+	if _get_tree.get_first_node_in_group("Cant Pause"):
+		volume_sliders.visible = true
 		GotUnpaused.emit()
 		pause_menu.visible = false
 		print("nah")
 		isPaused = false
 		_get_tree.paused = false
+
 		
-	print(_currentScene.is_in_group("MiniGames"))
-	if _currentScene.name == "Main Farm" && !roaming_outdoor_music.playing && !noMusic && !InTransition:
-		roaming_outdoor_music.play()
-	elif _currentScene.name == "House" && !indoor_music.playing && !noMusic && !InTransition:
-		indoor_music.play()
-	elif _currentScene.is_in_group("MiniGames") && !rice_minigame_music.playing && !noMusic && !InTransition:
-		rice_minigame_music.play()
-	elif _currentScene.name == "Start Menu" && !main_menu_theme.playing && !noMusic && !InTransition:
-		main_menu_theme.play()
+
+
+
+	if _currentScene != null:
+		if _currentScene.name == "Main Farm" && !roaming_outdoor_music.playing && !noMusic && !InTransition:
+			roaming_outdoor_music.play()
+		elif _currentScene.name == "House" && !indoor_music.playing && !noMusic && !InTransition:
+			indoor_music.play()
+		elif _get_tree.get_first_node_in_group("MiniGames") && !rice_minigame_music.playing && !noMusic && !InTransition:
+			rice_minigame_music.play()
+		elif _currentScene.name == "Start Menu" && !main_menu_theme.playing && !noMusic && !InTransition:
+			main_menu_theme.play()
 	
 	
 	
@@ -150,12 +182,11 @@ func _process(delta):
 		get_window().mode = Window.MODE_WINDOWED
 	elif Input.is_action_just_pressed("F11"):
 		get_window().mode = Window.MODE_FULLSCREEN
-	
 	if TextSlowShowing && InCutscene && !_get_tree.paused:
 		if $WhenComma.is_stopped() && $WhenDot.is_stopped():
 			TextShowingTime += 1
 		if TextShowingTime >= TextShowSpeed:
-			if label.text[label.visible_characters-1] != "," || label.text[label.visible_characters-1] != ". ":
+			if label.text[label.visible_characters-1] != " ":
 				if characterVoice == 1:
 					player_voice.play()
 				elif characterVoice == 2:
@@ -208,6 +239,8 @@ func PlayBlackAnim(id:int):
 		
 # this is for doors and the minigames
 func ChangeToPlace(id:int, index:int):
+	if !close_open.playing:
+		close_open.play()
 	StopAllMusic()
 	InTransition = true
 	if !MinTimeLoadStart:
@@ -276,3 +309,12 @@ func ResetScene():
 	await _get_tree.create_timer(.20, false).timeout
 	_get_tree.reload_current_scene()
 	PlayBlackAnim(1)
+
+func ContinuePauseThing():
+	if isPaused:
+		volume_sliders.visible = false
+		GotUnpaused.emit()
+		pause_menu.visible = false
+		print("nah")
+		isPaused = false
+		_get_tree.paused = false

@@ -10,8 +10,7 @@ func _ready():
 		visible = true
 		sister.body.play("Right")
 		sister.arm.play("Right")
-		sister.hat.play("Right")
-		
+		sister.hat.play("Right")	
 	else:
 		sister.process_mode = Node.PROCESS_MODE_DISABLED
 		visible = false
@@ -22,9 +21,11 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if GameManager.StoryStage == 6:
+		sister.process_mode = Node.PROCESS_MODE_INHERIT
 		sister.body.play("Right")
 		sister.arm.play("Right")
 		sister.hat.play("Right")
+		check_button.button_mask = 1
 		visible = true
 	elif !change_scene:
 		visible = false
@@ -41,6 +42,7 @@ func _process(delta):
 
 
 func _on_check_button_button_down():
+	GameManager.click.play()
 	change_scene = true
 	GameManager.StoryStage = 7
 	GameManager.ChangeSceneNormal("res://Scenes/rice_wack_scene.tscn")

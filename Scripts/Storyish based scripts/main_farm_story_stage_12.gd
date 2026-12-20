@@ -3,7 +3,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	if GameManager.StoryStage == 12:
+	if GameManager.StoryStage == 12 || GameManager.StoryStage == 19:
 		$"../DarkPolyShape".visible = true
 	else:
 		$"../DarkPolyShape".visible = false
@@ -12,7 +12,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if GameManager.StoryStage == 12:
+	if GameManager.StoryStage == 12 || GameManager.StoryStage == 19:
 		$"../DarkPolyShape".visible = true
 	else:
 		$"../DarkPolyShape".visible = false

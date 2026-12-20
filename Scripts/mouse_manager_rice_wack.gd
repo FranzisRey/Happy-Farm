@@ -19,11 +19,14 @@ func _physics_process(delta):
 	mouse_pos.global_position = get_global_mouse_position()
 	mouse_pos.global_position.x = clamp(mouse_pos.global_position.x, -64, 1000)
 	mouse_pos.global_position.y = clamp(mouse_pos.global_position.y, -1000, 64)
+	if GameManager.InCutscene:
+		mouse_pos.global_position = Vector2.ZERO
 	get_viewport().warp_mouse(mouse_pos.global_position+Vector2(160,90))
 	var direction: Vector2 = mouse_pos.global_position - sickle.global_position
 	var distance: float = direction.length()
 	direction = direction.normalized()
 	sickle.linear_velocity =  distance * direction * 1500 * delta
+	
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.

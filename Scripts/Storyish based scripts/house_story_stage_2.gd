@@ -46,7 +46,7 @@ func _process(delta):
 		dad.body.play("Up")
 		dad.arm.play("Up")
 		dad.hat.play("Up")
-		if StoryStage2MainCutscene:
+		if StoryStage2MainCutscene && -1 != dialogue:
 			if Input.is_action_just_pressed("LMB") && !sit_down.is_hovered() && !GameManager.TextSlowShowing && dialWait:
 				dialogue += 1
 				match dialogue:
@@ -153,7 +153,7 @@ func OffsetSpriteBy(__offset):
 	bowl.frame += __offset
 
 func _on_sit_down_button_down():
-	
+	GameManager.click.play()
 	StoryStage2MainCutscene = true
 	GameManager.InCutscene = true
 	GameManager.PlayBlackAnim(0)

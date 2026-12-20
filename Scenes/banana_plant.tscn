@@ -1,3 +1,91 @@
 [gd_scene format=3 uid="uid://0axkotfc0p7f"]
 
+[ext_resource type="Script" uid="uid://dcpc6ygaqtr5i" path="res://Scripts/Storyish based scripts/banana_story_stage_14.gd" id="1_65ksc"]
+[ext_resource type="Script" uid="uid://4gqx6pijjw2p" path="res://Scripts/cameraZoomResetter.gd" id="1_lk1ar"]
+[ext_resource type="Texture2D" uid="uid://mrg3v62qjjai" path="res://Sprites/Banana Planting/Planting banana tree.png" id="2_65ksc"]
+[ext_resource type="Texture2D" uid="uid://cbms0f8oue2is" path="res://Sprites/Banana Planting/showlin.png" id="3_172li"]
+
+[sub_resource type="Animation" id="Animation_65ksc"]
+resource_name = "Intro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_172li"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Showlin:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d3j50"]
+resource_name = "Step 2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Showlin:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wxmsb"]
+_data = {
+&"Intro": SubResource("Animation_65ksc"),
+&"RESET": SubResource("Animation_172li"),
+&"Step 2": SubResource("Animation_d3j50")
+}
+
 [node name="Banana Plant" type="Node2D" unique_id=579320142 groups=["MiniGames"]]
+script = ExtResource("1_65ksc")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=39148599]
+zoom = Vector2(4, 4)
+limit_enabled = false
+script = ExtResource("1_lk1ar")
+
+[node name="PlantingBananaTree" type="Sprite2D" parent="." unique_id=408806315]
+texture = ExtResource("2_65ksc")
+
+[node name="Showlin" type="Sprite2D" parent="." unique_id=1475002775]
+texture = ExtResource("3_172li")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1696804740]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-182, -117, 183, -131, 186, 113, -195, 140)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=534939280]
+libraries/ = SubResource("AnimationLibrary_wxmsb")

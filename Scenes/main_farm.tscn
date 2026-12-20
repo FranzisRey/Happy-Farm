@@ -22,6 +22,10 @@
 [ext_resource type="Script" uid="uid://62oo5h88alq2" path="res://Scripts/Storyish based scripts/main_farm_story_stage_12.gd" id="17_3s5c3"]
 [ext_resource type="Script" uid="uid://b3flpa2v1uxaj" path="res://Scripts/Storyish based scripts/main_farm_story_stage_13.gd" id="19_dmrvm"]
 [ext_resource type="PackedScene" uid="uid://cmanir7fxptlw" path="res://Scenes/player_npc.tscn" id="20_wbtib"]
+[ext_resource type="Script" uid="uid://ge5tvifxvrsv" path="res://Scripts/Storyish based scripts/main_farm_story_stage_15.gd" id="21_wx7lw"]
+[ext_resource type="Script" uid="uid://crydlth0frkck" path="res://Scripts/Storyish based scripts/main_farm_story_stage_16.gd" id="22_qodwa"]
+[ext_resource type="Script" uid="uid://cvniprv1bb0dt" path="res://Scripts/banana_tree_map.gd" id="25_ojrs4"]
+[ext_resource type="Texture2D" uid="uid://my0wv1s13ipq" path="res://Sprites/BananaTree.png" id="25_s03i7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mafmv"]
 texture = ExtResource("1_gqiv3")
@@ -349,6 +353,9 @@ size = Vector2(62, 38)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o7wuv"]
 size = Vector2(87, 55.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojrs4"]
+size = Vector2(34, 2.5)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4h5dr"]
 size = Vector2(16, 1)
 
@@ -521,6 +528,24 @@ collision_layer = 128
 position = Vector2(591.5, 131.75)
 shape = SubResource("RectangleShape2D_o7wuv")
 
+[node name="BananaTree" type="Node2D" parent="." unique_id=798444324]
+y_sort_enabled = true
+script = ExtResource("25_ojrs4")
+
+[node name="BananaTree2" type="Sprite2D" parent="BananaTree" unique_id=244048459]
+position = Vector2(448, 124)
+texture = ExtResource("25_s03i7")
+offset = Vector2(0, -60)
+region_enabled = true
+region_rect = Rect2(0, 1, 128, 128)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="BananaTree" unique_id=1900358962]
+collision_layer = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BananaTree/StaticBody2D" unique_id=818461218]
+position = Vector2(449, 126.25)
+shape = SubResource("RectangleShape2D_ojrs4")
+
 [node name="StoryStage3" type="Node2D" parent="." unique_id=648357357]
 visible = false
 y_sort_enabled = true
@@ -620,6 +645,31 @@ position = Vector2(342, 195)
 [node name="PlayerNPC" parent="StoryStage13" unique_id=356480342 instance=ExtResource("20_wbtib")]
 position = Vector2(208, 284)
 
+[node name="StoryStage15" type="Node2D" parent="." unique_id=468910370]
+y_sort_enabled = true
+script = ExtResource("21_wx7lw")
+
+[node name="Sister" parent="StoryStage15" unique_id=918015494 instance=ExtResource("7_fggfr")]
+position = Vector2(473, 137)
+
+[node name="StoryStage16" type="Node2D" parent="." unique_id=4566755]
+script = ExtResource("22_qodwa")
+
+[node name="Go Inside" parent="StoryStage16" unique_id=1108243208 instance=ExtResource("9_42yyb")]
+offset_left = 573.0
+offset_top = 114.0
+offset_right = 611.0
+offset_bottom = 130.0
+text = "Go Inside"
+
+[node name="Area2D" type="Area2D" parent="StoryStage16/Go Inside" unique_id=473890906]
+position = Vector2(-577, -129)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StoryStage16/Go Inside/Area2D" unique_id=1927293906]
+position = Vector2(594, 178)
+shape = SubResource("RectangleShape2D_6mmm6")
+
 [node name="DadNextToTheHouse" type="Node2D" parent="." unique_id=533531886]
 y_sort_enabled = true
 script = ExtResource("11_gdq4e")
@@ -657,4 +707,5 @@ polygon = PackedVector2Array(-815, -350, 1859, -336, 1841, 1042, -723, 1070)
 [connection signal="pressed" from="StoryStage3/Talk" to="StoryStage3" method="_on_talk_pressed"]
 [connection signal="button_down" from="StoryStage6/Check Button" to="StoryStage6" method="_on_check_button_button_down"]
 [connection signal="pressed" from="StoryStage9/Go Inside" to="StoryStage9" method="_on_go_inside_pressed"]
+[connection signal="pressed" from="StoryStage16/Go Inside" to="StoryStage16" method="_on_go_inside_pressed"]
 [connection signal="pressed" from="DadNextToTheHouse/Talk Button" to="DadNextToTheHouse" method="_on_talk_button_pressed"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://crthe3cidfhrm"
+path="res://.godot/imported/Close open.mp3-623ab764d47fcee302d42a65389decda.mp3str"
+
+[deps]
+
+source_file="res://Audio/SFX/Close open.mp3"
+dest_files=["res://.godot/imported/Close open.mp3-623ab764d47fcee302d42a65389decda.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -36,7 +36,7 @@ func _process(delta):
 			talk.visible = false
 			
 			
-		if StoryStage3MainCutscene:
+		if StoryStage3MainCutscene && dialStage > 0:
 			if Input.is_action_just_pressed("LMB") && !talk.is_hovered() && !GameManager.TextSlowShowing:
 				dialStage += 1
 				match dialStage:
@@ -56,6 +56,8 @@ func _process(delta):
 
 
 func _on_talk_pressed():
+	GameManager.click.play()
+	$Talk.disabled = true
 	StoryStage3MainCutscene = true
 	GameManager.InCutscene = true
 	GameManager.PlayBlackAnim(0)

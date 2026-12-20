@@ -18,7 +18,11 @@ signal finished
 func _ready():
 	pass # Replace with function body.
 
-
+@onready var swing_1 = $"../Swing1"
+@onready var swing_2 = $"../Swing2"
+@onready var swing_3 = $"../Swing3"
+@onready var swing_4 = $"../Swing4"
+@onready var swingSfx = [swing_1, swing_2, swing_3, swing_4]
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	
@@ -50,8 +54,12 @@ func _process(delta):
 				var min_dis = INF
 				for i in range(10):
 					min_dis = min(min_dis, $Line.points[i].distance_to(cutPointsMid))
-					
-				print(min_dis)
+				var randSwing = randi_range(0, 3)
+				
+				swingSfx[randSwing].pitch_scale = randf_range(.9, 1.1)
+				swingSfx[randSwing].volume_linear = CutPoints[0].distance_to(CutPoints[1])/80
+				swingSfx[randSwing].play()
+				print(CutPoints[0].distance_to(CutPoints[1])/80)
 				if min_dis <= 10:
 					finished.emit()
 				else:

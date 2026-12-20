@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://coekwvdo53bwt"]
+
+[ext_resource type="Script" uid="uid://djaqsn4cbe8c3" path="res://Scripts/rice_wack_manager.gd" id="1_tw3fl"]
+[ext_resource type="Script" uid="uid://cwxps8wgoumo5" path="res://Scripts/mouse_manager_rice_wack.gd" id="1_v7bin"]
+[ext_resource type="Texture2D" uid="uid://dd7hjuiqvaowx" path="res://Sprites/Wackedpalay.png" id="2_qr0cd"]
+[ext_resource type="Script" uid="uid://4gqx6pijjw2p" path="res://Scripts/cameraZoomResetter.gd" id="2_scoo0"]
+[ext_resource type="Texture2D" uid="uid://det5tddy3fqch" path="res://Sprites/Minigame stuff.png" id="4_5m4aa"]
+[ext_resource type="Texture2D" uid="uid://b1x4rdfe5w6va" path="res://Sprites/Grass and Path.png" id="4_f146u"]
+[ext_resource type="Texture2D" uid="uid://dupfgty0paehu" path="res://Sprites/Hand_grabbing.png" id="5_g7mud"]
+[ext_resource type="Texture2D" uid="uid://b7di4jp5gwlct" path="res://Sprites/Log.png" id="8_hf445"]
+[ext_resource type="Script" uid="uid://t701tco602om" path="res://Scripts/pausing_manager.gd" id="8_mrltv"]
+[ext_resource type="Texture2D" uid="uid://dlmfka2aqp6f7" path="res://Sprites/Ricefieldgamebg.png" id="10_oxb8p"]
+[ext_resource type="Texture2D" uid="uid://bysi8ybxig33l" path="res://Sprites/tree.png" id="11_my18c"]
+[ext_resource type="Texture2D" uid="uid://lbjjq4fjc7um" path="res://Sprites/RiceCollectorcomplete.png" id="12_timy7"]
+[ext_resource type="Script" uid="uid://bakj6tswjb46c" path="res://Scripts/Storyish based scripts/rice_wack_story_stage_7.gd" id="13_wwmch"]
+[ext_resource type="AudioStream" uid="uid://gcedvkgjnome" path="res://Audio/SFX/Rice wack/GrainRustle1.mp3" id="14_1c8g1"]
+[ext_resource type="AudioStream" uid="uid://bqael13wumios" path="res://Audio/SFX/Rice wack/GrainRustle2.mp3" id="15_3jbpa"]
+[ext_resource type="AudioStream" uid="uid://c0r4brgcsp7a8" path="res://Audio/SFX/Rice wack/GrainRustle3.mp3" id="16_px672"]
+[ext_resource type="AudioStream" uid="uid://sjhe02bbray2" path="res://Audio/SFX/Rice wack/GrainRustle4.mp3" id="17_l1x6s"]
+[ext_resource type="AudioStream" uid="uid://csqcusovle0ql" path="res://Audio/SFX/Rice wack/GrainRustle5.mp3" id="18_1cftx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qr0cd"]
+atlas = ExtResource("2_qr0cd")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5m4aa"]
+atlas = ExtResource("2_qr0cd")
+region = Rect2(0, 49, 80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tw3fl"]
+atlas = ExtResource("2_qr0cd")
+region = Rect2(0, 98, 80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7mud"]
+atlas = ExtResource("4_f146u")
+region = Rect2(0, 144, 80, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qr0cd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qr0cd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5m4aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tw3fl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7mud")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5m4aa"]
+radius = 21.0
+
+[sub_resource type="Animation" id="Animation_mrltv"]
+resource_name = "Hand Go to Left"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mouse Manager/Sickle/HandGrabbing:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(300, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mouse Manager/Sickle/Rice getting whacked:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(300, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hf445"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mouse Manager/Sickle/HandGrabbing:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mouse Manager/Sickle/Rice getting whacked:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oxb8p"]
+_data = {
+&"Hand Go to Left": SubResource("Animation_mrltv"),
+&"RESET": SubResource("Animation_hf445")
+}
+
+[node name="rice_wack_scene" type="Node2D" unique_id=70204520]
+script = ExtResource("1_tw3fl")
+
+[node name="Mouse Manager" type="Node2D" parent="." unique_id=109941460]
+script = ExtResource("1_v7bin")
+
+[node name="MousePos" type="Node2D" parent="Mouse Manager" unique_id=1911618504]
+
+[node name="Sickle" type="RigidBody2D" parent="Mouse Manager" unique_id=864830922]
+z_index = 1
+collision_layer = 256
+collision_mask = 640
+lock_rotation = true
+freeze = true
+freeze_mode = 1
+custom_integrator = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="3Big" type="CollisionPolygon2D" parent="Mouse Manager/Sickle" unique_id=860472510]
+polygon = PackedVector2Array(-1, 1, -36, -14, -70, -15, -52, -39, -21, -31, 1, -1)
+
+[node name="2Big" type="CollisionPolygon2D" parent="Mouse Manager/Sickle" unique_id=1040991622]
+polygon = PackedVector2Array(-1, 1, -36, -14, -43, -20, -23, -27, -6, -19, 1, -1)
+
+[node name="1Big" type="CollisionPolygon2D" parent="Mouse Manager/Sickle" unique_id=455459424]
+polygon = PackedVector2Array(-1, 1, -32, -13, -30, -19, -17, -23, -6, -19, 1, -1)
+
+[node name="Rice getting whacked" type="AnimatedSprite2D" parent="Mouse Manager/Sickle" unique_id=2015243147]
+position = Vector2(-39, -23)
+sprite_frames = SubResource("SpriteFrames_qr0cd")
+flip_h = true
+
+[node name="HandGrabbing" type="Sprite2D" parent="Mouse Manager/Sickle" unique_id=532278537]
+texture = ExtResource("5_g7mud")
+
+[node name="RiceWackParticle" type="CPUParticles2D" parent="Mouse Manager/Sickle" unique_id=713771150]
+position = Vector2(-22, -18)
+rotation = 0.5235988
+emitting = false
+amount = 32
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(30, 10)
+direction = Vector2(0, 0)
+spread = 180.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color = Color(0.9411765, 0.70980394, 0.25490198, 1)
+
+[node name="HitTimer" type="Timer" parent="Mouse Manager" unique_id=1768049743]
+wait_time = 0.5
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=456434522]
+zoom = Vector2(4, 4)
+script = ExtResource("2_scoo0")
+
+[node name="Log" type="StaticBody2D" parent="." unique_id=2003345257]
+collision_layer = 512
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Log" unique_id=1036328655]
+position = Vector2(-96, 25)
+shape = SubResource("CircleShape2D_5m4aa")
+
+[node name="MinigameStuff" type="Sprite2D" parent="Log" unique_id=1083497954]
+visible = false
+position = Vector2(-96, 25)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("4_5m4aa")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Log" type="Sprite2D" parent="Log" unique_id=538383347]
+position = Vector2(-96, 25)
+texture = ExtResource("8_hf445")
+
+[node name="Pausing Manager" type="Node2D" parent="." unique_id=2113312450]
+process_mode = 3
+script = ExtResource("8_mrltv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=441228708]
+libraries/ = SubResource("AnimationLibrary_oxb8p")
+
+[node name="Ricefieldgamebg" type="Sprite2D" parent="." unique_id=1883055840]
+z_index = -1
+position = Vector2(0, 180)
+texture = ExtResource("10_oxb8p")
+
+[node name="Tree" type="Sprite2D" parent="." unique_id=1375673051]
+position = Vector2(116, -7)
+texture = ExtResource("11_my18c")
+
+[node name="Tree Shadow" type="Sprite2D" parent="." unique_id=1480124437]
+modulate = Color(0.011764706, 0.011764706, 0.011764706, 1)
+self_modulate = Color(0, 0, 18.892157, 0.5647059)
+position = Vector2(142, 104.999985)
+rotation = 3.1415927
+skew = -0.41015238
+texture = ExtResource("11_my18c")
+
+[node name="RiceCollectr" type="Sprite2D" parent="." unique_id=251884950]
+position = Vector2(-48, 55)
+texture = ExtResource("12_timy7")
+hframes = 5
+
+[node name="RiceCollectr Shadow" type="Sprite2D" parent="." unique_id=565852634]
+modulate = Color(0.011764706, 0.011764706, 0.011764706, 1)
+self_modulate = Color(0, 8.961672, 18.892157, 0.5647059)
+position = Vector2(-59.999996, 93)
+rotation = 3.1415927
+skew = 0.6195919
+texture = ExtResource("12_timy7")
+hframes = 5
+
+[node name="StoryStage7" type="Node2D" parent="." unique_id=1968294050]
+script = ExtResource("13_wwmch")
+
+[node name="GrainRustle1" type="AudioStreamPlayer" parent="." unique_id=627102739]
+stream = ExtResource("14_1c8g1")
+
+[node name="GrainRustle2" type="AudioStreamPlayer" parent="." unique_id=1632958328]
+stream = ExtResource("15_3jbpa")
+
+[node name="GrainRustle3" type="AudioStreamPlayer" parent="." unique_id=78912700]
+stream = ExtResource("16_px672")
+
+[node name="GrainRustle4" type="AudioStreamPlayer" parent="." unique_id=1135804029]
+stream = ExtResource("17_l1x6s")
+
+[node name="GrainRustle5" type="AudioStreamPlayer" parent="." unique_id=1219113758]
+stream = ExtResource("18_1cftx")

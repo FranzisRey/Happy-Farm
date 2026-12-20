@@ -13,6 +13,11 @@
 [ext_resource type="Texture2D" uid="uid://bysi8ybxig33l" path="res://Sprites/tree.png" id="11_my18c"]
 [ext_resource type="Texture2D" uid="uid://lbjjq4fjc7um" path="res://Sprites/RiceCollectorcomplete.png" id="12_timy7"]
 [ext_resource type="Script" uid="uid://bakj6tswjb46c" path="res://Scripts/Storyish based scripts/rice_wack_story_stage_7.gd" id="13_wwmch"]
+[ext_resource type="AudioStream" uid="uid://gcedvkgjnome" path="res://Audio/SFX/Rice wack/GrainRustle1.mp3" id="14_1c8g1"]
+[ext_resource type="AudioStream" uid="uid://bqael13wumios" path="res://Audio/SFX/Rice wack/GrainRustle2.mp3" id="15_3jbpa"]
+[ext_resource type="AudioStream" uid="uid://c0r4brgcsp7a8" path="res://Audio/SFX/Rice wack/GrainRustle3.mp3" id="16_px672"]
+[ext_resource type="AudioStream" uid="uid://sjhe02bbray2" path="res://Audio/SFX/Rice wack/GrainRustle4.mp3" id="17_l1x6s"]
+[ext_resource type="AudioStream" uid="uid://csqcusovle0ql" path="res://Audio/SFX/Rice wack/GrainRustle5.mp3" id="18_1cftx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qr0cd"]
 atlas = ExtResource("2_qr0cd")
@@ -113,7 +118,7 @@ _data = {
 &"RESET": SubResource("Animation_hf445")
 }
 
-[node name="rice_wack_scene" type="Node2D" unique_id=70204520]
+[node name="rice_wack_scene" type="Node2D" unique_id=70204520 groups=["MiniGames"]]
 script = ExtResource("1_tw3fl")
 
 [node name="Mouse Manager" type="Node2D" parent="." unique_id=109941460]
@@ -235,3 +240,23 @@ hframes = 5
 
 [node name="StoryStage7" type="Node2D" parent="." unique_id=1968294050]
 script = ExtResource("13_wwmch")
+
+[node name="GrainRustle1" type="AudioStreamPlayer" parent="." unique_id=627102739]
+stream = ExtResource("14_1c8g1")
+bus = &"SFX"
+
+[node name="GrainRustle2" type="AudioStreamPlayer" parent="." unique_id=1632958328]
+stream = ExtResource("15_3jbpa")
+bus = &"SFX"
+
+[node name="GrainRustle3" type="AudioStreamPlayer" parent="." unique_id=78912700]
+stream = ExtResource("16_px672")
+bus = &"SFX"
+
+[node name="GrainRustle4" type="AudioStreamPlayer" parent="." unique_id=1135804029]
+stream = ExtResource("17_l1x6s")
+bus = &"SFX"
+
+[node name="GrainRustle5" type="AudioStreamPlayer" parent="." unique_id=1219113758]
+stream = ExtResource("18_1cftx")
+bus = &"SFX"

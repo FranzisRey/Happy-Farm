@@ -1,10 +1,34 @@
 extends Control
 
+@onready var volume_sliders = $"Volume Sliders"
+@onready var music_slider = $"Volume Sliders/Music_Slider"
+@onready var sfx_slider = $"Volume Sliders/SFX_Slider"
+@onready var click = $Click
+
+func _ready():
+	volume_sliders.visible = false
+	music_slider.value = GameManager.music_slider.value
+	sfx_slider.value = GameManager.sfx_slider.value
+	
+func _process(delta):
+	
+	GameManager.music_slider.value = music_slider.value
+	GameManager.sfx_slider.value = sfx_slider.value
+	
+	music_slider.editable = volume_sliders.visible
+	sfx_slider.editable = volume_sliders.visible
+
 func _on_button_button_down():
+	GameManager.click.play()
+	
+	
+	
+	
+	
 	if GameManager.StoryStage == -1:
 		GameManager.StoryStage = 1
 		
-		
+	$Button.button_mask = 0
 	if GameManager.StoryStage == 1:
 		GameManager.PlayBlackAnim(0)
 		await get_tree().create_timer(.75).timeout
@@ -58,4 +82,34 @@ func _on_button_button_down():
 		GameManager.PlayBlackAnim(0)
 		await get_tree().create_timer(.75).timeout
 		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+	elif GameManager.StoryStage == 14:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/banana_plant.tscn")
+	elif GameManager.StoryStage == 15:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+	elif GameManager.StoryStage == 16:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+	elif GameManager.StoryStage == 17:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/chicken_scene.tscn")
+	elif GameManager.StoryStage == 18:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/Chicken feed.tscn")
+	elif GameManager.StoryStage == 19:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+	pass # Replace with function body.
+
+
+func _on_settings_button_down():
+	GameManager.click.play()
+	volume_sliders.visible = !volume_sliders.visible
 	pass # Replace with function body.

@@ -20,6 +20,8 @@ var Ranks = ["F", "D", "C", "B", "A", "S"]
 @onready var next_row_anim = $NextRowAnim
 @onready var ending_timer = $"Ending Timer"
 @onready var final_anim = $CanvasLayer/RankShowing/FinalAnim
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	one_second_timer.timeout.connect(TimeGoUp)
@@ -51,7 +53,7 @@ func _process(delta):
 		elif !next_row_anim.is_playing():
 			if !cutIsDone:
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-				print("Final Score: %d/405" % [CutTotalRank])
+				#print("Final Score: %d/405" % [CutTotalRank])
 				
 				#CutTotalRank = 350 # ALERT remove this when at the finnsihed
 				
@@ -68,7 +70,8 @@ func _process(delta):
 				$CanvasLayer/RankShowing/Label.text = "Cut Rank: %s\nTime Rank: %s" % [Ranks[cropNumRank-1], Ranks[timerNumRank-1]]
 				GameManager.rice_cut_rank = cropNumRank - (6-timerNumRank)
 				GameManager.StoryStage = 5
-				print(cropNumRank, " ", timerNumRank)
+				
+				#print(cropNumRank, " ", timerNumRank)
 				
 				
 			canCut = false

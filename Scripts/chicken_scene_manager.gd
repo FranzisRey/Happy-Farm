@@ -37,7 +37,10 @@ func _process(delta):
 
 
 func _on_done_button_pressed():
-	GameManager.StoryStage = 11
+	if GameManager.StoryStage == 10:
+		GameManager.StoryStage = 11
+	elif GameManager.StoryStage == 17:
+		GameManager.StoryStage = 18
 	GameManager.ChangeSceneNormal("res://Scenes/Chicken feed.tscn")
 	pass # Replace with function body.
 

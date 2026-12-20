@@ -54,7 +54,7 @@ func _process(delta):
 			sit_down.visible = false
 			sit_down.disabled = 1
 			
-		if StoryStage12MainCutscene:
+		if StoryStage12MainCutscene && -1 != dialogue:
 			if Input.is_action_just_pressed("LMB") && !sit_down.is_hovered() && !GameManager.TextSlowShowing && dialWait:
 				dialogue += 1
 				match dialogue:
@@ -95,12 +95,12 @@ func _process(delta):
 						dialWait = false
 						GameManager.SetDialog()
 						GameManager.PlayBlackAnim(0)
-						await get_tree().create_timer(.1).timeout
+						await get_tree().create_timer(.1,false).timeout
 						$Camera2D.enabled = false
 						player.enabledLol = true
 						player.position = Vector2(179.0 ,-170.0)
 						
-						await get_tree().create_timer(.5).timeout
+						await get_tree().create_timer(.5,false).timeout
 						no_leaving.monitoring = false
 						player_is_close.monitoring = false
 						visible = false
@@ -126,10 +126,11 @@ func _process(delta):
 
 
 func _on_sit_down_button_down():
+	GameManager.click.play()
 	StoryStage12MainCutscene = true
 	GameManager.InCutscene = true
 	GameManager.PlayBlackAnim(0)
-	await get_tree().create_timer(.15).timeout
+	await get_tree().create_timer(.15,false).timeout
 	$"../Table and Chair/TableCol".process_mode = Node.PROCESS_MODE_DISABLED
 	player.position = Vector2(179.0 ,-153.0)
 	$Camera2D.enabled = true
@@ -137,9 +138,9 @@ func _on_sit_down_button_down():
 	player.hatSprite.play("Down")
 	player.bodySprite.play("Down")
 	player.armSprite.play("Down")
-	await get_tree().create_timer(.5).timeout
+	await get_tree().create_timer(.5,false).timeout
 	GameManager.PlayBlackAnim(1)
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(1,false).timeout
 	dialogue = 1
 	GameManager.SetDialog("Anak.", true, 1, GameManager._2_dad_confused_nohat, 3)
 	pass # Replace with function body.

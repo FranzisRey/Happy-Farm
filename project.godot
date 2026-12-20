@@ -14,7 +14,11 @@ config/name="Happy Farm"
 run/main_scene="uid://b6co017ui34p1"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 run/max_fps=60
-config/icon="res://Sprites/icon.svg"
+config/icon="uid://p4j4csq4w5tu"
+
+[audio]
+
+buses/default_bus_layout="uid://g71vgr2r8tx1"
 
 [autoload]
 

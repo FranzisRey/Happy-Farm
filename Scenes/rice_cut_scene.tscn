@@ -2,17 +2,24 @@
 
 [ext_resource type="Script" uid="uid://4gqx6pijjw2p" path="res://Scripts/cameraZoomResetter.gd" id="1_g5aql"]
 [ext_resource type="Script" uid="uid://c1xqk654m5bab" path="res://Scripts/rice_cut_manager.gd" id="1_k22yq"]
+[ext_resource type="Texture2D" uid="uid://d3sw2vmlkhti" path="res://Sprites/Dialoguebox.png" id="2_a03kw"]
 [ext_resource type="FontFile" uid="uid://y86yk32lo6wy" path="res://Fonts and Stuff/TINY5-REGULAR.TTF" id="2_j0yb4"]
 [ext_resource type="Texture2D" uid="uid://dlmfka2aqp6f7" path="res://Sprites/Ricefieldgamebg.png" id="3_7e167"]
+[ext_resource type="Theme" uid="uid://dckpdjafn2qat" path="res://Fonts and Stuff/Baisc_theme.tres" id="3_20wo5"]
 [ext_resource type="PackedScene" uid="uid://bcb0g85qgqnnb" path="res://Scenes/Rice crop.tscn" id="3_euuvj"]
 [ext_resource type="Shader" uid="uid://ci67624t2bk73" path="res://Shaders/Water Wave.gdshader" id="4_3t7vw"]
 [ext_resource type="Shader" uid="uid://0dobemnptju3" path="res://Shaders/rice_cut_shader.gdshader" id="4_jvxu6"]
 [ext_resource type="Script" uid="uid://bgfig2w71hbar" path="res://Scripts/mouse_manager_rice_cut.gd" id="5_7e167"]
+[ext_resource type="Texture2D" uid="uid://7yee472xvs2q" path="res://Sprites/Rice Crop Images/sprite-4-1.png" id="5_u06vv"]
 [ext_resource type="Script" uid="uid://thqru8iwe0f2" path="res://Scripts/Storyish based scripts/rice_cut_story_stage_4.gd" id="6_3y2gg"]
 [ext_resource type="Texture2D" uid="uid://ce1tujktuyqf7" path="res://Sprites/dotted lines.png" id="7_uveq3"]
 [ext_resource type="Texture2D" uid="uid://bxy5ec8q55uwn" path="res://Sprites/10x10sickle.png" id="8_0ki4j"]
 [ext_resource type="Script" uid="uid://b8e7a3hf4v22g" path="res://Scripts/brocken_line_move.gd" id="8_jvxu6"]
 [ext_resource type="Shader" uid="uid://c73boclxqf1ub" path="res://Shaders/Rice Wave.gdshader" id="11_uhc26"]
+[ext_resource type="AudioStream" uid="uid://dv7u1kj2i3lx8" path="res://Audio/SFX/Swing/Swing1.mp3" id="17_xsfmj"]
+[ext_resource type="AudioStream" uid="uid://cgm0t5meiha7i" path="res://Audio/SFX/Swing/Swing2.mp3" id="18_y7j71"]
+[ext_resource type="AudioStream" uid="uid://coyo0b388rkum" path="res://Audio/SFX/Swing/Swing3.mp3" id="19_5p22u"]
+[ext_resource type="AudioStream" uid="uid://cbfl84o0kgmqg" path="res://Audio/SFX/Swing/Swing4.mp3" id="20_r5s7r"]
 
 [sub_resource type="Animation" id="Animation_uhc26"]
 resource_name = "FinalRank"
@@ -74,73 +81,61 @@ _data = {
 &"RESET": SubResource("Animation_0ki4j")
 }
 
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_j0yb4"]
+file = "res://Video/tutorial (1).ogv"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3yav8"]
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 0, 1)
+shader_parameter/strength = 1.50000007125
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sg8kr"]
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 10000.0
+shader_parameter/colorThing = Color(1, 1, 0, 1)
+shader_parameter/strength = 1.50000007125
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_26ljv"]
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ve04"]
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(0.64705884, 0.16470589, 0.16470589, 1)
+shader_parameter/strength = 3.0000001425
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_revkj"]
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(0.14509805, 0.21960784, 0.23529412, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g3ugc"]
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 10000.0
+shader_parameter/colorThing = Color(0.14509805, 0.21960784, 0.23529412, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uhc26"]
 shader = ExtResource("4_3t7vw")
 shader_parameter/speed = 1.0
 shader_parameter/wavesize = 0.05
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_j0yb4"]
-resource_local_to_scene = true
-shader = ExtResource("4_jvxu6")
-shader_parameter/slope = 0.0
-shader_parameter/offset = 32.0
-shader_parameter/colorThing = Color(1, 1, 1, 1)
-shader_parameter/strength = 1.0
-shader_parameter/isGray = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_a03kw"]
-resource_local_to_scene = true
-shader = ExtResource("4_jvxu6")
-shader_parameter/slope = 0.0
-shader_parameter/offset = 32.0
-shader_parameter/colorThing = Color(1, 1, 1, 1)
-shader_parameter/strength = 1.0
-shader_parameter/isGray = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_u06vv"]
-resource_local_to_scene = true
-shader = ExtResource("4_jvxu6")
-shader_parameter/slope = 0.0
-shader_parameter/offset = 32.0
-shader_parameter/colorThing = Color(1, 1, 1, 1)
-shader_parameter/strength = 1.0
-shader_parameter/isGray = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_20wo5"]
-resource_local_to_scene = true
-shader = ExtResource("4_jvxu6")
-shader_parameter/slope = 0.0
-shader_parameter/offset = 32.0
-shader_parameter/colorThing = Color(1, 1, 1, 1)
-shader_parameter/strength = 1.0
-shader_parameter/isGray = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7t2s6"]
-resource_local_to_scene = true
-shader = ExtResource("4_jvxu6")
-shader_parameter/slope = 0.0
-shader_parameter/offset = 32.0
-shader_parameter/colorThing = Color(1, 1, 1, 1)
-shader_parameter/strength = 1.0
-shader_parameter/isGray = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d3ftn"]
-resource_local_to_scene = true
-shader = ExtResource("4_jvxu6")
-shader_parameter/slope = 0.0
-shader_parameter/offset = 32.0
-shader_parameter/colorThing = Color(1, 1, 1, 1)
-shader_parameter/strength = 1.0
-shader_parameter/isGray = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_iepbl"]
-resource_local_to_scene = true
-shader = ExtResource("4_jvxu6")
-shader_parameter/slope = 0.0
-shader_parameter/offset = 32.0
-shader_parameter/colorThing = Color(1, 1, 1, 1)
-shader_parameter/strength = 1.0
-shader_parameter/isGray = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xsfmj"]
 resource_local_to_scene = true
@@ -152,6 +147,69 @@ shader_parameter/strength = 1.0
 shader_parameter/isGray = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5p22u"]
+resource_local_to_scene = true
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r5s7r"]
+resource_local_to_scene = true
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ow1hn"]
+resource_local_to_scene = true
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lnqus"]
+resource_local_to_scene = true
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_65g80"]
+resource_local_to_scene = true
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1oqbd"]
+resource_local_to_scene = true
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_opo50"]
+resource_local_to_scene = true
+shader = ExtResource("4_jvxu6")
+shader_parameter/slope = 0.0
+shader_parameter/offset = 32.0
+shader_parameter/colorThing = Color(1, 1, 1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/isGray = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jkpy5"]
 resource_local_to_scene = true
 shader = ExtResource("4_jvxu6")
 shader_parameter/slope = 0.0
@@ -249,7 +307,6 @@ offset_bottom = -90.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=1267152435]
-visible = false
 layout_mode = 0
 offset_left = 6.0
 offset_top = 3.0
@@ -264,14 +321,15 @@ modulate = Color(1, 1, 1, 0)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
-offset_bottom = 40.0002
+offset_bottom = 40.00022
 
 [node name="Label" type="Label" parent="CanvasLayer/RankShowing" unique_id=694148206]
 layout_mode = 0
 offset_left = -44.0
 offset_top = -90.0
 offset_right = 42.0
-offset_bottom = -41.0
+offset_bottom = -53.0
+theme = ExtResource("3_20wo5")
 text = "Rice rank:
 Time Rank:"
 
@@ -279,11 +337,127 @@ Time Rank:"
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_j0yb4")
 
+[node name="Tutorial" type="Control" parent="CanvasLayer" unique_id=2126165527]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="CanvasLayer/Tutorial" unique_id=1321921175]
+layout_mode = 0
+offset_left = -120.0
+offset_top = -80.0
+offset_right = 56.0
+offset_bottom = 19.0
+ratio = 1.7778
+alignment_horizontal = 0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Tutorial/AspectRatioContainer" unique_id=842841893]
+layout_mode = 2
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer/Tutorial/AspectRatioContainer" unique_id=1577963158]
+layout_mode = 2
+stream = SubResource("VideoStreamTheora_j0yb4")
+expand = true
+loop = true
+
+[node name="Video BG" type="NinePatchRect" parent="CanvasLayer/Tutorial/AspectRatioContainer/VideoStreamPlayer" unique_id=491381261]
+z_index = -1
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 178.0
+offset_bottom = 100.99938
+texture = ExtResource("2_a03kw")
+region_rect = Rect2(0, 0, 98, 42)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Side" type="NinePatchRect" parent="CanvasLayer/Tutorial" unique_id=1986482258]
+z_index = -1
+layout_mode = 0
+offset_left = 58.0
+offset_top = -82.0
+offset_right = 152.0
+offset_bottom = 21.0
+texture = ExtResource("2_a03kw")
+region_rect = Rect2(0, 0, 98, 42)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Tutorial/Side" unique_id=1313459840]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 2.0
+offset_top = -20.0
+offset_right = 92.0
+offset_bottom = 20.0
+grow_vertical = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Tutorial/Side/HBoxContainer" unique_id=894135985]
+material = SubResource("ShaderMaterial_3yav8")
+layout_mode = 2
+texture = ExtResource("5_u06vv")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/Tutorial/Side/HBoxContainer/TextureRect" unique_id=1966586144]
+material = SubResource("ShaderMaterial_sg8kr")
+layout_mode = 0
+offset_left = 4.0
+offset_top = 36.0
+offset_right = 44.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("2_j0yb4")
+theme_override_font_sizes/font_size = 16
+text = "A"
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Tutorial/Side/HBoxContainer" unique_id=1951432828]
+material = SubResource("ShaderMaterial_26ljv")
+layout_mode = 2
+texture = ExtResource("5_u06vv")
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Tutorial/Side/HBoxContainer" unique_id=1753175688]
+material = SubResource("ShaderMaterial_1ve04")
+layout_mode = 2
+texture = ExtResource("5_u06vv")
+stretch_mode = 3
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/Tutorial/Side/HBoxContainer" unique_id=221408351]
+material = SubResource("ShaderMaterial_revkj")
+layout_mode = 2
+texture = ExtResource("5_u06vv")
+stretch_mode = 3
+
+[node name="Label2" type="Label" parent="CanvasLayer/Tutorial/Side/HBoxContainer/TextureRect4" unique_id=2104454062]
+material = SubResource("ShaderMaterial_g3ugc")
+layout_mode = 0
+offset_left = 5.0
+offset_top = 36.0
+offset_right = 45.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("2_j0yb4")
+theme_override_font_sizes/font_size = 16
+text = "D"
+
 [node name="Camera" type="Camera2D" parent="." unique_id=815973580]
 zoom = Vector2(4, 4)
 script = ExtResource("1_g5aql")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=1936876060]
+position = Vector2(-1, 0)
 texture = ExtResource("3_7e167")
 vframes = 3
 
@@ -297,38 +471,38 @@ frame = 1
 position = Vector2(-128, 16)
 
 [node name="Rice crop 1" parent="Rice field" unique_id=1199876418 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_j0yb4")
+material = SubResource("ShaderMaterial_xsfmj")
 
 [node name="Rice crop 2" parent="Rice field" unique_id=1349931400 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_a03kw")
+material = SubResource("ShaderMaterial_5p22u")
 position = Vector2(32, 0)
 
 [node name="Rice crop 3" parent="Rice field" unique_id=1741565790 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_u06vv")
+material = SubResource("ShaderMaterial_r5s7r")
 position = Vector2(65, 0)
 
 [node name="Rice crop 4" parent="Rice field" unique_id=997306203 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_20wo5")
+material = SubResource("ShaderMaterial_ow1hn")
 position = Vector2(97, 0)
 
 [node name="Rice crop 5" parent="Rice field" unique_id=89362020 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_7t2s6")
+material = SubResource("ShaderMaterial_lnqus")
 position = Vector2(128, 0)
 
 [node name="Rice crop 6" parent="Rice field" unique_id=343247909 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_d3ftn")
+material = SubResource("ShaderMaterial_65g80")
 position = Vector2(160, 0)
 
 [node name="Rice crop 7" parent="Rice field" unique_id=818201561 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_iepbl")
+material = SubResource("ShaderMaterial_1oqbd")
 position = Vector2(193, 0)
 
 [node name="Rice crop 8" parent="Rice field" unique_id=558165593 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_xsfmj")
+material = SubResource("ShaderMaterial_opo50")
 position = Vector2(225, 0)
 
 [node name="Rice crop 9" parent="Rice field" unique_id=855930820 instance=ExtResource("3_euuvj")]
-material = SubResource("ShaderMaterial_5p22u")
+material = SubResource("ShaderMaterial_jkpy5")
 position = Vector2(256, 0)
 
 [node name="Mouse Manager" type="Node2D" parent="." unique_id=2040694741]
@@ -350,14 +524,6 @@ libraries/ = SubResource("AnimationLibrary_uveq3")
 
 [node name="StoryStage4" type="Node2D" parent="." unique_id=380181735]
 script = ExtResource("6_3y2gg")
-
-[node name="Label" type="Label" parent="StoryStage4" unique_id=44329569]
-visible = false
-offset_left = -47.0
-offset_top = -39.0
-offset_right = 47.0
-offset_bottom = -16.0
-text = "How to do it"
 
 [node name="brocken line" type="Sprite2D" parent="." unique_id=637209075]
 modulate = Color(1, 0.05859375, 0.05859375, 1)
@@ -392,5 +558,21 @@ one_shot = true
 [node name="Ending Timer" type="Timer" parent="." unique_id=1845875644]
 wait_time = 3.0
 one_shot = true
+
+[node name="Swing1" type="AudioStreamPlayer" parent="." unique_id=211944257]
+stream = ExtResource("17_xsfmj")
+bus = &"SFX"
+
+[node name="Swing2" type="AudioStreamPlayer" parent="." unique_id=272574589]
+stream = ExtResource("18_y7j71")
+bus = &"SFX"
+
+[node name="Swing3" type="AudioStreamPlayer" parent="." unique_id=561444160]
+stream = ExtResource("19_5p22u")
+bus = &"SFX"
+
+[node name="Swing4" type="AudioStreamPlayer" parent="." unique_id=118449156]
+stream = ExtResource("20_r5s7r")
+bus = &"SFX"
 
 [connection signal="timeout" from="Ending Timer" to="." method="_on_ending_timer_timeout"]

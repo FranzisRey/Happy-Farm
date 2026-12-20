@@ -8,7 +8,7 @@ func _ready():
 		visible = true
 	else:
 		go_inside_button.disabled = true
-		visible = false
+		visible = false 
 		
 	pass # Replace with function body.
 
@@ -31,6 +31,7 @@ func _process(delta):
 
 
 func _on_go_inside_pressed():
+	GameManager.click.play()
 	GameManager.StoryStage = 10
 	GameManager.ChangeSceneNormal("res://Scenes/chicken_scene.tscn")
 	pass # Replace with function body.

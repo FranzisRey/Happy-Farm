@@ -14,6 +14,13 @@ var Health = 10
 var howManyLeft = 5
 var isDone = false
 var totalEgg
+
+@onready var grain_rustle_1 = $GrainRustle1
+@onready var grain_rustle_2 = $GrainRustle2
+@onready var grain_rustle_3 = $GrainRustle3
+@onready var grain_rustle_4 = $GrainRustle4
+@onready var grain_rustle_5 = $GrainRustle5
+@onready var grainRussle = [grain_rustle_1, grain_rustle_2,grain_rustle_3, grain_rustle_4, grain_rustle_5]
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	await get_tree().process_frame
@@ -66,7 +73,11 @@ func _process(delta):
 		_1_big.set_deferred("disabled", true)
 		rice_wack_particle.emission_rect_extents.x = 30
 	if mouse_manager.sickle.get_colliding_bodies().size() >= 1 && !isHitted && 1000 <= sickle.linear_velocity.length() && hit_timer.is_stopped() && Health > 0:
+		var randGrain = grainRussle[randi_range(0, 4)]
 		
+		randGrain.pitch_scale = randf_range(.9, 1.1)
+		randGrain.volume_linear = sickle.linear_velocity.length()/1000
+		randGrain.play()
 		hit_timer.start()
 		Health = Health-1
 		isHitted = true

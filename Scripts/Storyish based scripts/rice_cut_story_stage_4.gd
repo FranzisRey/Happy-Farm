@@ -1,14 +1,20 @@
 extends Node2D
 
+@onready var tutorial = $"../CanvasLayer/Tutorial"
+@onready var video_stream_player = $"../CanvasLayer/Tutorial/AspectRatioContainer/VideoStreamPlayer"
 
 var diaStage = -1
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	tutorial.visible = false
 	if GameManager.StoryStage == 4:
-		await get_tree().create_timer(1, false).timeout
+		await get_tree().create_timer(.25, false).timeout
+		video_stream_player.play()
+		await get_tree().create_timer(.75, false).timeout
 		diaStage = 1
 		GameManager.InCutscene = true
-		$Label.visible = true
+		tutorial.visible = true
+		
 		GameManager.SetDialog("Wag mong masyadong itaas ang pag-aani ha.", true, 1, GameManager._1_sister_calm, 2) # sis 1
 	pass # Replace with function body.
 
@@ -24,7 +30,8 @@ func _process(delta):
 				3:
 					GameManager.SetDialog("Tinutulungan na nga at lahat >:(", true, 1, GameManager._3_sister_angry, 2) # sis 3
 				4:
-					$Label.visible = false
+					tutorial.visible = false
+					video_stream_player.stop()
 					GameManager.InCutscene = false
 					diaStage = -1
 					GameManager.SetDialog()

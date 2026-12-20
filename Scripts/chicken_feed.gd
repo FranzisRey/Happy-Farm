@@ -12,6 +12,10 @@ func _ready():
 		GameManager.StoryStage = 12
 		GameManager.saved_player_pos = Vector2(590,163)
 		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+	if GameManager.StoryStage == 18:
+		GameManager.StoryStage = 19
+		GameManager.saved_player_pos = Vector2(590,163)
+		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
 	pass # Replace with function body.
 
 

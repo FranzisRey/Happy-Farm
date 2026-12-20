@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://ctmjuie7rdtrj" path="res://Sprites/Food.png" id="16_tj63m"]
 [ext_resource type="Texture2D" uid="uid://deq0j76rplhu2" path="res://Sprites/Carpet.png" id="18_gslo5"]
 [ext_resource type="Script" uid="uid://bekknojq3pbhu" path="res://Scripts/Storyish based scripts/house_story_stage_12.gd" id="19_218mn"]
+[ext_resource type="Script" uid="uid://iqyue787d3xx" path="res://Scripts/Storyish based scripts/house_story_stage_19.gd" id="20_cx658"]
+[ext_resource type="AudioStream" uid="uid://cl2x74lkbxmkg" path="res://Audio/Music/Dinner scene.mp3" id="24_g3br3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l3jqw"]
 texture = ExtResource("3_bu6dc")
@@ -759,6 +761,7 @@ frame = 4
 offset = Vector2(0, -3)
 
 [node name="StoryStage12" type="Node2D" parent="." unique_id=600715811]
+visible = false
 y_sort_enabled = true
 position = Vector2(-16, 0)
 script = ExtResource("19_218mn")
@@ -838,6 +841,86 @@ sprite_frames = SubResource("SpriteFrames_g3br3")
 frame = 4
 offset = Vector2(0, -3)
 
+[node name="StoryStage19" type="Node2D" parent="." unique_id=1093410446]
+y_sort_enabled = true
+position = Vector2(-16, 0)
+script = ExtResource("20_cx658")
+
+[node name="Sister" parent="StoryStage19" unique_id=2128880634 instance=ExtResource("11_x4svt")]
+position = Vector2(221, -154)
+
+[node name="Dad" parent="StoryStage19" unique_id=686511709 instance=ExtResource("12_ttg8n")]
+y_sort_enabled = false
+position = Vector2(195, -137)
+
+[node name="No leaving" type="Area2D" parent="StoryStage19" unique_id=162591122]
+collision_layer = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StoryStage19/No leaving" unique_id=468360672]
+position = Vector2(112, -66)
+shape = SubResource("RectangleShape2D_j14gn")
+
+[node name="Sit Down" parent="StoryStage19" unique_id=1170171499 instance=ExtResource("14_karln")]
+offset_left = 209.0
+offset_top = -192.0
+offset_right = 246.0
+offset_bottom = -176.0
+text = "Sit Down"
+alignment = 2
+
+[node name="PlayerIsClose" type="Area2D" parent="StoryStage19/Sit Down" unique_id=1750935376]
+position = Vector2(0, -15)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StoryStage19/Sit Down/PlayerIsClose" unique_id=959311530]
+position = Vector2(-15, 51.5)
+shape = SubResource("RectangleShape2D_tj63m")
+
+[node name="Camera2D" type="Camera2D" parent="StoryStage19" unique_id=1197225704]
+position = Vector2(208, -121)
+enabled = false
+zoom = Vector2(4, 4)
+script = ExtResource("2_iqtyj")
+
+[node name="PPlate" type="AnimatedSprite2D" parent="StoryStage19" unique_id=632292675]
+position = Vector2(195, -141)
+sprite_frames = SubResource("SpriteFrames_g3br3")
+offset = Vector2(0, -9)
+
+[node name="PGlass" type="AnimatedSprite2D" parent="StoryStage19" unique_id=1193489638]
+position = Vector2(185, -141)
+sprite_frames = SubResource("SpriteFrames_g3br3")
+frame = 6
+offset = Vector2(0, -12)
+
+[node name="SPlate" type="AnimatedSprite2D" parent="StoryStage19" unique_id=805305261]
+position = Vector2(221, -141)
+sprite_frames = SubResource("SpriteFrames_g3br3")
+frame = 2
+offset = Vector2(0, -9)
+
+[node name="SGlass" type="AnimatedSprite2D" parent="StoryStage19" unique_id=1477788009]
+position = Vector2(233, -141)
+sprite_frames = SubResource("SpriteFrames_g3br3")
+frame = 6
+offset = Vector2(0, -12)
+
+[node name="DPlate" type="AnimatedSprite2D" parent="StoryStage19" unique_id=1740849275]
+position = Vector2(195, -141)
+sprite_frames = SubResource("SpriteFrames_g3br3")
+frame = 2
+
+[node name="DGlass" type="AnimatedSprite2D" parent="StoryStage19" unique_id=1919135128]
+position = Vector2(185, -143)
+sprite_frames = SubResource("SpriteFrames_g3br3")
+frame = 6
+
+[node name="Bowl" type="AnimatedSprite2D" parent="StoryStage19" unique_id=1079878023]
+position = Vector2(208, -143)
+sprite_frames = SubResource("SpriteFrames_g3br3")
+frame = 4
+offset = Vector2(0, -3)
+
 [node name="Kitchen" type="Node2D" parent="." unique_id=357255835]
 position = Vector2(312, -144)
 
@@ -873,5 +956,19 @@ shape = SubResource("RectangleShape2D_78jbw")
 position = Vector2(37, 7.5)
 shape = SubResource("RectangleShape2D_218mn")
 
+[node name="DinnerScene" type="AudioStreamPlayer" parent="." unique_id=490432713]
+stream = ExtResource("24_g3br3")
+volume_db = -10.0
+bus = &"Music"
+
+[node name="DadDoor" type="Sprite2D" parent="." unique_id=880799682]
+position = Vector2(32, -208)
+texture = ExtResource("7_7ug6d")
+
+[node name="SisterDoor" type="Sprite2D" parent="." unique_id=190188010]
+position = Vector2(120, -208)
+texture = ExtResource("7_7ug6d")
+
 [connection signal="button_down" from="StoryStage2/Sit Down" to="StoryStage2" method="_on_sit_down_button_down"]
 [connection signal="button_down" from="StoryStage12/Sit Down" to="StoryStage12" method="_on_sit_down_button_down"]
+[connection signal="button_down" from="StoryStage19/Sit Down" to="StoryStage19" method="_on_sit_down_button_down"]

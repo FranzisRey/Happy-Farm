@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bqael13wumios"
+path="res://.godot/imported/GrainRustle2.mp3-3a3380c79ef28bfcf826fa7e2a4455fa.mp3str"
+
+[deps]
+
+source_file="res://Audio/SFX/Rice wack/GrainRustle2.mp3"
+dest_files=["res://.godot/imported/GrainRustle2.mp3-3a3380c79ef28bfcf826fa7e2a4455fa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
