@@ -4,11 +4,19 @@ extends Control
 @onready var music_slider = $"Volume Sliders/Music_Slider"
 @onready var sfx_slider = $"Volume Sliders/SFX_Slider"
 @onready var click = $Click
+var ifFrameIsProcessed = false
 
 func _ready():
+	
+	if GameManager.StoryStage > 1:
+		$Button.text = "Continue"
+	else:
+		$Button.text = "Start"
 	volume_sliders.visible = false
 	music_slider.value = GameManager.music_slider.value
 	sfx_slider.value = GameManager.sfx_slider.value
+	await get_tree().process_frame
+	ifFrameIsProcessed = true
 	
 func _process(delta):
 	
@@ -106,10 +114,37 @@ func _on_button_button_down():
 		GameManager.PlayBlackAnim(0)
 		await get_tree().create_timer(.75).timeout
 		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+	elif GameManager.StoryStage == 20:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/house.tscn")
+	elif GameManager.StoryStage == 21:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+		
 	pass # Replace with function body.
 
 
 func _on_settings_button_down():
 	GameManager.click.play()
 	volume_sliders.visible = !volume_sliders.visible
+	pass # Replace with function body.
+
+
+func _on_exit_button_down():
+	get_tree().quit()
+	pass # Replace with function body.
+func SliderClick():
+	if ifFrameIsProcessed:
+		GameManager.click_2.play()
+
+
+func _on_music_slider_value_changed(value):
+	SliderClick()
+	pass # Replace with function body.
+
+
+func _on_sfx_slider_value_changed(value):
+	SliderClick()
 	pass # Replace with function body.

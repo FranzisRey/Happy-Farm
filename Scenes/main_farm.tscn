@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://cmanir7fxptlw" path="res://Scenes/player_npc.tscn" id="20_wbtib"]
 [ext_resource type="Script" uid="uid://ge5tvifxvrsv" path="res://Scripts/Storyish based scripts/main_farm_story_stage_15.gd" id="21_wx7lw"]
 [ext_resource type="Script" uid="uid://crydlth0frkck" path="res://Scripts/Storyish based scripts/main_farm_story_stage_16.gd" id="22_qodwa"]
+[ext_resource type="Script" uid="uid://kp1qj44agn13" path="res://Scripts/Storyish based scripts/main_farm_story_stage_21.gd" id="25_cqrgi"]
 [ext_resource type="Script" uid="uid://cvniprv1bb0dt" path="res://Scripts/banana_tree_map.gd" id="25_ojrs4"]
 [ext_resource type="Texture2D" uid="uid://my0wv1s13ipq" path="res://Sprites/BananaTree.png" id="25_s03i7"]
 
@@ -612,6 +613,7 @@ script = ExtResource("13_obaed")
 position = Vector2(725, 200)
 
 [node name="StoryStage9" type="Node2D" parent="." unique_id=500500418]
+visible = false
 script = ExtResource("15_o7wuv")
 
 [node name="Go Inside" parent="StoryStage9" unique_id=1257380741 instance=ExtResource("9_42yyb")]
@@ -630,9 +632,11 @@ position = Vector2(594, 178)
 shape = SubResource("RectangleShape2D_6mmm6")
 
 [node name="StoryStage12" type="Node2D" parent="." unique_id=1716827185]
+visible = false
 script = ExtResource("17_3s5c3")
 
 [node name="StoryStage13" type="Node2D" parent="." unique_id=980025013]
+visible = false
 y_sort_enabled = true
 script = ExtResource("19_dmrvm")
 
@@ -646,6 +650,7 @@ position = Vector2(342, 195)
 position = Vector2(208, 284)
 
 [node name="StoryStage15" type="Node2D" parent="." unique_id=468910370]
+visible = false
 y_sort_enabled = true
 script = ExtResource("21_wx7lw")
 
@@ -653,6 +658,7 @@ script = ExtResource("21_wx7lw")
 position = Vector2(473, 137)
 
 [node name="StoryStage16" type="Node2D" parent="." unique_id=4566755]
+visible = false
 script = ExtResource("22_qodwa")
 
 [node name="Go Inside" parent="StoryStage16" unique_id=1108243208 instance=ExtResource("9_42yyb")]
@@ -669,6 +675,9 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StoryStage16/Go Inside/Area2D" unique_id=1927293906]
 position = Vector2(594, 178)
 shape = SubResource("RectangleShape2D_6mmm6")
+
+[node name="StoryStage21" type="Node2D" parent="." unique_id=640224344]
+script = ExtResource("25_cqrgi")
 
 [node name="DadNextToTheHouse" type="Node2D" parent="." unique_id=533531886]
 y_sort_enabled = true

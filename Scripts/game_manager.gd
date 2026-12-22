@@ -100,6 +100,7 @@ var _get_tree
 var noMusic = false
 
 @onready var click = $Click
+@onready var click_2 = $Click2
 
 @onready var volume_sliders = $"CanvasLayer/Pause Menu/Volume Sliders"
 @onready var music_slider = $"CanvasLayer/Pause Menu/Volume Sliders/Music_Slider"
@@ -188,6 +189,7 @@ func _process(delta):
 		if TextShowingTime >= TextShowSpeed:
 			if label.text[label.visible_characters-1] != " ":
 				if characterVoice == 1:
+					
 					player_voice.play()
 				elif characterVoice == 2:
 					sister_voice.play()
@@ -260,9 +262,10 @@ func ChangeToPlace(id:int, index:int):
 			PlayBlackAnim(0)
 			pass
 			
-func ChangeSceneNormal(path:String, ifFadeIn:bool = true):
+func ChangeSceneNormal(path:String, ifFadeIn:bool = true, IfFadeReal:bool = true):
 	StopAllMusic()
 	ifFadedIn = ifFadeIn
+	IfFadeReal
 	InTransition = true
 	if !MinTimeLoadStart:
 		$MinTimeLoad.start()
@@ -270,11 +273,13 @@ func ChangeSceneNormal(path:String, ifFadeIn:bool = true):
 	scene_path = path
 	ResourceLoader.load_threaded_request(scene_path)
 	scene_loading = true
-	PlayBlackAnim(0)
+	if IfFadeReal:
+		PlayBlackAnim(0)
 
 # x is where the dialog is, y is where the dialog is
 #type = 0 is no icon, type = 1 has icon
 func SetDialog(text:String = "", ifVisible:bool = false, type:int = 0, pfp:String = "", spd:int = -1):
+	
 	if pfp.contains("Player"):
 		characterVoice = 1
 	elif pfp.contains("Sister"):
@@ -318,3 +323,18 @@ func ContinuePauseThing():
 		print("nah")
 		isPaused = false
 		_get_tree.paused = false
+
+func SilderChange():
+	if isPaused:
+		click_2.play()
+		pass
+
+
+func _on_music_slider_value_changed(value):
+	SilderChange()
+	pass # Replace with function body.
+
+
+func _on_sfx_slider_value_changed(value):
+	SilderChange()
+	pass # Replace with function body.

@@ -80,6 +80,7 @@ libraries/ = SubResource("AnimationLibrary_qdbl6")
 
 [node name="Black" type="Polygon2D" parent="CanvasLayer" unique_id=340965373]
 z_index = 100
+z_as_relative = false
 position = Vector2(20, 0)
 color = Color(0, 0, 0, 0)
 polygon = PackedVector2Array(-780, -667, 2000, -658, 1798, 1520, -1185, 1419)
@@ -143,6 +144,7 @@ centered = false
 region_rect = Rect2(0, 0, 48, 44)
 
 [node name="Pause Menu" type="Control" parent="CanvasLayer" unique_id=1007490735]
+visible = false
 z_index = 1000
 layout_mode = 3
 anchors_preset = 0
@@ -261,7 +263,6 @@ script = ExtResource("4_f1e5s")
 stream = ExtResource("6_8shei")
 volume_db = 10.0
 bus = &"SFX"
-parameters/looping = false
 
 [node name="SisterVoice" type="AudioStreamPlayer" parent="." unique_id=1649233804]
 stream = ExtResource("7_lrqlk")
@@ -296,11 +297,20 @@ bus = &"Music"
 [node name="CloseOpen" type="AudioStreamPlayer" parent="." unique_id=299454406]
 stream = ExtResource("13_guet3")
 pitch_scale = 3.0
+bus = &"SFX"
 
 [node name="Click" type="AudioStreamPlayer" parent="." unique_id=643750978]
 stream = ExtResource("7_lrqlk")
-volume_db = 24.0
+volume_db = 10.0
 pitch_scale = 0.7
+max_polyphony = 10
+bus = &"SFX"
+
+[node name="Click2" type="AudioStreamPlayer" parent="." unique_id=1646196612]
+stream = ExtResource("7_lrqlk")
+volume_db = 10.0
+pitch_scale = 1.2
+max_polyphony = 20
 bus = &"SFX"
 
 [node name="MinTimeLoad" type="Timer" parent="." unique_id=689573082]
@@ -323,3 +333,5 @@ zoom = Vector2(4, 4)
 [connection signal="button_down" from="CanvasLayer/Pause Menu/Continue" to="CanvasLayer/Pause Menu" method="_on_continue_button_down"]
 [connection signal="button_down" from="CanvasLayer/Pause Menu/Setting" to="CanvasLayer/Pause Menu" method="_on_setting_button_down"]
 [connection signal="button_down" from="CanvasLayer/Pause Menu/Exit" to="CanvasLayer/Pause Menu" method="_on_exit_button_down"]
+[connection signal="value_changed" from="CanvasLayer/Pause Menu/Volume Sliders/Music_Slider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Pause Menu/Volume Sliders/SFX_Slider" to="." method="_on_sfx_slider_value_changed"]

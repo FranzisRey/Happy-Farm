@@ -35,5 +35,6 @@ func _on_setting_button_down():
 
 func _on_exit_button_down():
 	GameManager.click.play()
+	get_tree().quit()
 	_exit_signal.emit()
 	pass # Replace with function body.

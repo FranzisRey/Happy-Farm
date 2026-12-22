@@ -23,6 +23,9 @@
 [ext_resource type="Texture2D" uid="uid://deq0j76rplhu2" path="res://Sprites/Carpet.png" id="18_gslo5"]
 [ext_resource type="Script" uid="uid://bekknojq3pbhu" path="res://Scripts/Storyish based scripts/house_story_stage_12.gd" id="19_218mn"]
 [ext_resource type="Script" uid="uid://iqyue787d3xx" path="res://Scripts/Storyish based scripts/house_story_stage_19.gd" id="20_cx658"]
+[ext_resource type="Script" uid="uid://bh3kftl6s0vxf" path="res://Scripts/Storyish based scripts/house_story_stage_20.gd" id="21_rss08"]
+[ext_resource type="Theme" uid="uid://dckpdjafn2qat" path="res://Fonts and Stuff/Baisc_theme.tres" id="22_lv2cm"]
+[ext_resource type="AudioStream" uid="uid://3ut780cbg5cw" path="res://Audio/SFX/Sister Voice.mp3" id="23_qabsv"]
 [ext_resource type="AudioStream" uid="uid://cl2x74lkbxmkg" path="res://Audio/Music/Dinner scene.mp3" id="24_g3br3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l3jqw"]
@@ -437,6 +440,74 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lv2cm"]
+size = Vector2(13, 13)
+
+[sub_resource type="Animation" id="Animation_lv2cm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control/Text:visible_characters")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Control/Click:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_qabsv"]
+resource_name = "TextAnim"
+length = 4.0
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control/Text:visible_characters")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1, 2.1, 3.1, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 22, 23, 24, 25]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Control/Click:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.016666668, 0.083333336, 0.13333334, 0.18333334, 0.23333335, 0.33333334, 0.38333336, 0.43333337, 0.48333335, 0.53333336, 0.6333334, 0.6833334, 0.73333335, 0.8333334, 0.8833334, 0.9333334, 0.9833334, 1.0333334, 1.0833334, 1.6000001, 2.6, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mukck"]
+_data = {
+&"RESET": SubResource("Animation_lv2cm"),
+&"TextAnim": SubResource("Animation_qabsv")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lv2cm"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a7v5j"]
 size = Vector2(30, 91)
 
@@ -470,6 +541,14 @@ y_sort_enabled = true
 tile_map_data = PackedByteArray("AABOAN//AAAAAAAAAABTAN//AAABAAAAAABZAN3/AAACAAAAAAA=")
 tile_set = SubResource("TileSet_78jbw")
 
+[node name="DadDoor" type="Sprite2D" parent="." unique_id=880799682]
+position = Vector2(32, -208)
+texture = ExtResource("7_7ug6d")
+
+[node name="SisterDoor" type="Sprite2D" parent="." unique_id=190188010]
+position = Vector2(120, -208)
+texture = ExtResource("7_7ug6d")
+
 [node name="Players Room" type="Node2D" parent="." unique_id=1510335721]
 z_index = -1
 
@@ -495,7 +574,7 @@ position = Vector2(398, -569)
 texture = ExtResource("7_l3jqw")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Players Room/Bed" unique_id=1511780423]
-collision_mask = 128
+collision_layer = 128
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Players Room/Bed/StaticBody2D" unique_id=872796251]
 position = Vector2(0, -3.375)
@@ -510,7 +589,7 @@ position = Vector2(10.5, 8)
 shape = SubResource("RectangleShape2D_lmwq5")
 
 [node name="Player Room Cam" type="Camera2D" parent="Players Room" unique_id=1919436430]
-position = Vector2(376, -560)
+position = Vector2(368, -560)
 enabled = false
 zoom = Vector2(4, 4)
 limit_enabled = false
@@ -842,6 +921,7 @@ frame = 4
 offset = Vector2(0, -3)
 
 [node name="StoryStage19" type="Node2D" parent="." unique_id=1093410446]
+visible = false
 y_sort_enabled = true
 position = Vector2(-16, 0)
 script = ExtResource("20_cx658")
@@ -921,6 +1001,62 @@ sprite_frames = SubResource("SpriteFrames_g3br3")
 frame = 4
 offset = Vector2(0, -3)
 
+[node name="StoryStage20" type="Node2D" parent="." unique_id=1821246680]
+script = ExtResource("21_rss08")
+
+[node name="No leaving" type="Area2D" parent="StoryStage20" unique_id=624397223]
+collision_layer = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StoryStage20/No leaving" unique_id=43912414]
+position = Vector2(96, -66)
+shape = SubResource("RectangleShape2D_j14gn")
+
+[node name="Area2D" type="Area2D" parent="StoryStage20" unique_id=1932196490]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StoryStage20/Area2D" unique_id=2014611477]
+position = Vector2(404.5, -561.5)
+shape = SubResource("RectangleShape2D_lv2cm")
+
+[node name="Sleep Button" parent="StoryStage20" unique_id=1677295866 instance=ExtResource("14_karln")]
+offset_left = 385.0
+offset_top = -612.0
+offset_right = 411.0
+offset_bottom = -596.0
+text = "Sleep"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="StoryStage20" unique_id=205288209]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="Control" type="Control" parent="StoryStage20/CanvasLayer" unique_id=1471490909]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextAnim" type="AnimationPlayer" parent="StoryStage20/CanvasLayer/Control" unique_id=922490858]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_mukck")
+
+[node name="Text" type="Label" parent="StoryStage20/CanvasLayer/Control" unique_id=99799083]
+layout_mode = 0
+offset_left = 324.0
+offset_top = -564.0
+offset_right = 412.0
+offset_bottom = -555.0
+theme = ExtResource("22_lv2cm")
+theme_override_styles/normal = SubResource("StyleBoxFlat_lv2cm")
+text = "Ilang buwan ang pumasa..."
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Click" type="AudioStreamPlayer" parent="StoryStage20/CanvasLayer/Control" unique_id=1885100844]
+stream = ExtResource("23_qabsv")
+volume_db = 24.0
+pitch_scale = 0.7
+bus = &"SFX"
+
 [node name="Kitchen" type="Node2D" parent="." unique_id=357255835]
 position = Vector2(312, -144)
 
@@ -961,14 +1097,7 @@ stream = ExtResource("24_g3br3")
 volume_db = -10.0
 bus = &"Music"
 
-[node name="DadDoor" type="Sprite2D" parent="." unique_id=880799682]
-position = Vector2(32, -208)
-texture = ExtResource("7_7ug6d")
-
-[node name="SisterDoor" type="Sprite2D" parent="." unique_id=190188010]
-position = Vector2(120, -208)
-texture = ExtResource("7_7ug6d")
-
 [connection signal="button_down" from="StoryStage2/Sit Down" to="StoryStage2" method="_on_sit_down_button_down"]
 [connection signal="button_down" from="StoryStage12/Sit Down" to="StoryStage12" method="_on_sit_down_button_down"]
 [connection signal="button_down" from="StoryStage19/Sit Down" to="StoryStage19" method="_on_sit_down_button_down"]
+[connection signal="button_down" from="StoryStage20/Sleep Button" to="StoryStage20" method="_on_sleep_button_button_down"]

@@ -13,6 +13,7 @@ var dia = 1
 @export var canMove = true
 
 func _ready():
+	
 	camera.enabled = enabledLol
 	if GameManager.saved_player_pos.is_finite() && get_tree().current_scene.name == "Main Farm":
 		position = GameManager.saved_player_pos

@@ -25,7 +25,7 @@ func _ready():
 		HousePart = 1
 		player.canMove = false
 		dialogueStage = 1
-		await get_tree().create_timer(2, false)
+		await get_tree().create_timer(.5, false).timeout
 		GameManager.SetDialog("Z ZzZZ zZZzZZ Z............", true, 0, GameManager._1_player_calm_nohat, 6) # player
 	elif GameManager.StoryStage == 2:
 		HousePart = 1
@@ -70,8 +70,6 @@ func _process(delta):
 						GameManager.InCutscene = false
 						GameManager.StoryStage = 2
 						
-					
-	
 	
 	
 	
@@ -90,13 +88,15 @@ func _process(delta):
 	
 	#Players Room
 	if player_door_1.get_overlapping_bodies().size() >= 1:
-		GameManager.close_open.play()
+		if !GameManager.close_open.is_playing():
+			GameManager.close_open.play()
 		GameManager.PlayBlackAnim(0)
 		room_trans.play("To_Player")
 		await get_tree().create_timer(0.15, false).timeout
 		GameManager.PlayBlackAnim(1)
 	if player_door_2.get_overlapping_bodies().size() >= 1:
-		GameManager.close_open.play()
+		if !GameManager.close_open.is_playing():
+			GameManager.close_open.play()
 		$Player/Camera.position_smoothing_enabled = false
 		room_trans.play("From_Player")
 		GameManager.PlayBlackAnim(0)
@@ -122,6 +122,6 @@ func _process(delta):
 		$Player/Camera.position_smoothing_enabled = true
 	
 	
-	if exit.get_overlapping_bodies().size() >= 1 && !(GameManager.StoryStage == 2 || GameManager.StoryStage == 12 || GameManager.StoryStage == 19):
+	if exit.get_overlapping_bodies().size() >= 1 && !(GameManager.StoryStage == 2 || GameManager.StoryStage == 12 || GameManager.StoryStage == 19 || GameManager.StoryStage == 20):
 		GameManager.ChangeToPlace(1,1)
 	pass
