@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://cgm0t5meiha7i" path="res://Audio/SFX/Swing/Swing2.mp3" id="9_ofjbi"]
 [ext_resource type="AudioStream" uid="uid://coyo0b388rkum" path="res://Audio/SFX/Swing/Swing3.mp3" id="10_8hacd"]
 [ext_resource type="AudioStream" uid="uid://cbfl84o0kgmqg" path="res://Audio/SFX/Swing/Swing4.mp3" id="11_on1nv"]
+[ext_resource type="PackedScene" uid="uid://cxajr2y8ftopq" path="res://Scenes/check_button.tscn" id="13_5tmi7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wijew"]
 radius = 4.0
@@ -236,6 +237,14 @@ collision_mask = 1024
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Banana_Gone" unique_id=195300999]
 shape = SubResource("WorldBoundaryShape2D_wijew")
 
+[node name="Done Button" parent="." unique_id=882308414 instance=ExtResource("13_5tmi7")]
+offset_left = 91.0
+offset_top = 48.0
+offset_right = 123.0
+offset_bottom = 64.0
+text = "Done"
+
 [connection signal="finished" from="Mouse Manager" to="." method="_on_mouse_manager_finished"]
 [connection signal="timeout" from="Wind" to="." method="_on_wind_timeout"]
 [connection signal="body_entered" from="Banana_Gone" to="." method="_on_banana_gone_body_entered"]
+[connection signal="pressed" from="Done Button" to="." method="_on_done_button_pressed"]

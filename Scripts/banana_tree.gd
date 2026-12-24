@@ -7,9 +7,13 @@ var canCut = true
 @onready var banana_left_pin = $Node2D/BananaLeftPin
 @onready var banana_right_pin = $Node2D/BananaRightPin
 
+var bananaGot = 0
+var GotNeeded = 3
 var banana_gone = 0
-var banana_loops = 4
+var banana_loops = 3
 var current_loop = 1
+var max_gone = (banana_loops*2)-GotNeeded+1
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	var rightWindImg = $FromRightWind.texture.get_image()
@@ -41,6 +45,13 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	
+	if bananaGot >= GotNeeded && banana_gone < max_gone:
+		$"Done Button".visible = true
+		$"Done Button".disabled = false
+	else:
+		$"Done Button".visible = false
+		$"Done Button".disabled = true
+	
 	
 	#wind
 	var theBananas = get_tree().get_nodes_in_group("Banana")
@@ -50,6 +61,7 @@ func _process(delta):
 		
 	for i in $Basket/Area2D.get_overlapping_bodies():
 		if i.is_in_group("Banana"):
+			bananaGot += 1
 			i.queue_free()
 	if !get_tree().has_group("Banana"):
 		BananaAnim()
@@ -97,9 +109,9 @@ func BananaAnim():
 	if get_tree() != null:
 		if !get_tree().has_group("Banana"):
 			current_loop += 1
-			if current_loop >= banana_loops+1:
-				GameManager.StoryStage = 23
-				GameManager.ChangeSceneNormal("res://Scenes/banana_cut.tscn")
+			if current_loop >= banana_loops+1 && bananaGot >= GotNeeded && banana_gone < max_gone:
+				print(current_loop, " ", banana_loops)
+				_on_done_button_pressed()
 			var bananaIn1 = banana.instantiate()
 		
 			banana_left_pin.add_child(bananaIn1)
@@ -127,6 +139,12 @@ func BananaAnim():
 func _on_banana_gone_body_entered(body):
 	banana_gone += 1
 	body.queue_free()
-	if banana_gone >= 3:
+	if banana_gone >= max_gone:
 		GameManager.ResetScene()
+	pass # Replace with function body.
+
+
+func _on_done_button_pressed():
+	GameManager.StoryStage = 23
+	GameManager.ChangeSceneNormal("res://Scenes/banana_cut.tscn")
 	pass # Replace with function body.
