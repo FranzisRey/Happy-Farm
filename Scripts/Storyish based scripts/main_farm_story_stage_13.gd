@@ -7,6 +7,7 @@ var dialStage = -1
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if GameManager.StoryStage == 13:
+		visible = true
 		sister.arm.play("Left")
 		sister.body.play("Left")
 		sister.hat.play("Left")

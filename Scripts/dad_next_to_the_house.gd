@@ -8,7 +8,7 @@ var dadType = -1
 var inDial = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	if GameManager.StoryStage == 3 || GameManager.StoryStage == 6:
+	if GameManager.StoryStage == 3 || GameManager.StoryStage == 6 || GameManager.StoryStage == 24:
 		dadType = 1
 		visible = true
 	elif GameManager.StoryStage == 9:
@@ -28,7 +28,7 @@ func _process(delta):
 			talk_button.visible = true
 			if (GameManager.StoryStage == 3 || GameManager.StoryStage == 6):
 				dadType = 1
-			elif GameManager.StoryStage == 9:
+			elif GameManager.StoryStage == 9 || GameManager.StoryStage == 24:
 				dadType = 2
 		else:
 			dadType = -1
@@ -57,6 +57,6 @@ func _on_talk_button_pressed():
 		if dadType == 1:
 			GameManager.SetDialog("Anak, ang ate mo ay doon sa kanan.", true, 1, GameManager._1_dad_calm_nohat, 3)
 		elif dadType == 2:
-			GameManager.SetDialog("Anak, kumuha mo ng mga iklog at pakainin mo ang mga manok", true, 1, GameManager._1_dad_calm_nohat, 3)
+			GameManager.SetDialog("Anak, kumuha mo ng mga iklog at pakainin mo ang mga manok.", true, 1, GameManager._1_dad_calm_nohat, 3)
 	
 	pass # Replace with function body.

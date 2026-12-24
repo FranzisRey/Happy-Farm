@@ -122,9 +122,32 @@ func _on_button_button_down():
 		GameManager.PlayBlackAnim(0)
 		await get_tree().create_timer(.75).timeout
 		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+	elif GameManager.StoryStage == 22:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/banana_scene.tscn")
+	elif GameManager.StoryStage == 23:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/banana_cut.tscn")
+	elif GameManager.StoryStage == 24:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
+	elif GameManager.StoryStage == 25:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/chicken_scene.tscn")
+	elif GameManager.StoryStage == 26:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/Chicken feed.tscn")
+	elif GameManager.StoryStage == 27:
+		GameManager.PlayBlackAnim(0)
+		await get_tree().create_timer(.75).timeout
+		GameManager.ChangeSceneNormal("res://Scenes/main_farm.tscn")
 		
 	pass # Replace with function body.
-
 
 func _on_settings_button_down():
 	GameManager.click.play()

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b3abe0kx2p3nb"]
 
 [ext_resource type="Texture2D" uid="uid://bb4sbw4tgsrua" path="res://Sprites/house_tmp.jpg" id="1_3jr7h"]
-[ext_resource type="Script" uid="uid://bnhynseyfyvfk" path="res://Scripts/house_manager.gd" id="1_iqtyj"]
+[ext_resource type="Script" path="res://Scripts/house_manager.gd" id="1_iqtyj"]
 [ext_resource type="Script" uid="uid://4gqx6pijjw2p" path="res://Scripts/cameraZoomResetter.gd" id="2_iqtyj"]
 [ext_resource type="Texture2D" uid="uid://co6oqj22awf5w" path="res://Sprites/Toiletteandsink.png" id="3_a7v5j"]
 [ext_resource type="Texture2D" uid="uid://cl6mijwolvata" path="res://Sprites/house thing.png" id="3_bu6dc"]
@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://ctmjuie7rdtrj" path="res://Sprites/Food.png" id="16_tj63m"]
 [ext_resource type="Texture2D" uid="uid://deq0j76rplhu2" path="res://Sprites/Carpet.png" id="18_gslo5"]
 [ext_resource type="Script" uid="uid://bekknojq3pbhu" path="res://Scripts/Storyish based scripts/house_story_stage_12.gd" id="19_218mn"]
+[ext_resource type="AudioStream" uid="uid://bo0i24tbmpi4b" path="res://Audio/SFX/Eating Audio Trimmed 2 sec.mp3" id="19_mukck"]
 [ext_resource type="Script" uid="uid://iqyue787d3xx" path="res://Scripts/Storyish based scripts/house_story_stage_19.gd" id="20_cx658"]
 [ext_resource type="Script" uid="uid://bh3kftl6s0vxf" path="res://Scripts/Storyish based scripts/house_story_stage_20.gd" id="21_rss08"]
 [ext_resource type="Theme" uid="uid://dckpdjafn2qat" path="res://Fonts and Stuff/Baisc_theme.tres" id="22_lv2cm"]
@@ -838,6 +839,11 @@ position = Vector2(208, -143)
 sprite_frames = SubResource("SpriteFrames_g3br3")
 frame = 4
 offset = Vector2(0, -3)
+
+[node name="EatingAudioTrimmed2Sec" type="AudioStreamPlayer" parent="StoryStage2" unique_id=1066732448]
+stream = ExtResource("19_mukck")
+volume_db = 20.0
+bus = &"SFX"
 
 [node name="StoryStage12" type="Node2D" parent="." unique_id=600715811]
 visible = false

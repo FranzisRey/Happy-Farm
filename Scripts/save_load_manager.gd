@@ -1,6 +1,6 @@
 extends Node2D
 
-var save_path = "res://savegame.tres"
+var save_path = "user://savegame.tres"
 func Save():
 	var savedGame:SavedGame = SavedGame.new()
 	if has_node("/root/Main Farm/Player") && get_tree().current_scene.name == "Main Farm":

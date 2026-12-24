@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bo0i24tbmpi4b"
+path="res://.godot/imported/Eating Audio Trimmed 2 sec.mp3-dbeb018ce20a912262020031b9106dc5.mp3str"
+
+[deps]
+
+source_file="res://Audio/SFX/Eating Audio Trimmed 2 sec.mp3"
+dest_files=["res://.godot/imported/Eating Audio Trimmed 2 sec.mp3-dbeb018ce20a912262020031b9106dc5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

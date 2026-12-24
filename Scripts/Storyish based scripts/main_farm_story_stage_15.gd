@@ -7,6 +7,7 @@ var dialWait = 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if GameManager.StoryStage == 15:
+		visible = true
 		dialStage = 1
 		player.position = Vector2(448, 137.0)
 		GameManager.InCutscene = true

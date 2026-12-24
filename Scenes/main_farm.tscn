@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b1yb2hath2iy4"]
 
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://Scenes/player.tscn" id="1_3dogw"]
-[ext_resource type="Script" uid="uid://b1dkvxn80jg5n" path="res://Scripts/main_farm_manager.gd" id="1_aq8tc"]
+[ext_resource type="Script" path="res://Scripts/main_farm_manager.gd" id="1_aq8tc"]
 [ext_resource type="Texture2D" uid="uid://b1x4rdfe5w6va" path="res://Sprites/Grass and Path.png" id="1_gqiv3"]
 [ext_resource type="Texture2D" uid="uid://b5op8ansih51v" path="res://Sprites/Barn_Map_Temp.jpg" id="1_r5l72"]
 [ext_resource type="Texture2D" uid="uid://b23rqs4dtmrp1" path="res://Sprites/TreewallSpritesheet.png" id="3_6mmm6"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://bwwod1t71cb2s" path="res://Scripts/Storyish based scripts/main_farm_story_stage_5.gd" id="10_4h5dr"]
 [ext_resource type="Script" uid="uid://hcvsbghbs0wu" path="res://Scripts/dad_next_to_the_house.gd" id="11_gdq4e"]
 [ext_resource type="PackedScene" uid="uid://cucnmo24mu773" path="res://Scenes/dad.tscn" id="11_yvgeu"]
+[ext_resource type="Texture2D" uid="uid://dvenbmsiexe1c" path="res://Sprites/Banana Planting/BananaSapling.png" id="13_4hwl4"]
 [ext_resource type="Script" uid="uid://bx5ibu8r6evb3" path="res://Scripts/Storyish based scripts/main_farm_story_stage_6.gd" id="13_df2xb"]
 [ext_resource type="Script" uid="uid://djil8aghb84vf" path="res://Scripts/Storyish based scripts/rice_cut_story_stage_8.gd" id="13_obaed"]
 [ext_resource type="Texture2D" uid="uid://baig8d202ajda" path="res://Sprites/Ricewhackingscenebirdseye.png" id="13_vbaai"]
@@ -27,6 +28,8 @@
 [ext_resource type="Script" uid="uid://kp1qj44agn13" path="res://Scripts/Storyish based scripts/main_farm_story_stage_21.gd" id="25_cqrgi"]
 [ext_resource type="Script" uid="uid://cvniprv1bb0dt" path="res://Scripts/banana_tree_map.gd" id="25_ojrs4"]
 [ext_resource type="Texture2D" uid="uid://my0wv1s13ipq" path="res://Sprites/BananaTree.png" id="25_s03i7"]
+[ext_resource type="Script" uid="uid://5le0irji0i4u" path="res://Scripts/Storyish based scripts/main_farm_story_stage_24.gd" id="27_a35ia"]
+[ext_resource type="Script" uid="uid://cff741inmmlw7" path="res://Scripts/Storyish based scripts/main_farm_story_stage_27.gd" id="28_w0d7f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mafmv"]
 texture = ExtResource("1_gqiv3")
@@ -403,6 +406,63 @@ _data = {
 &"anim1": SubResource("Animation_wx7lw")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4hwl4"]
+size = Vector2(20, 4)
+
+[sub_resource type="Animation" id="Animation_w0d7f"]
+resource_name = "Player_1"
+length = 4.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerNPC:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 4, 4.0333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(470, 139), Vector2(400, 139), Vector2(400, 200), Vector2(288, 200), Vector2(288, 199)]
+}
+
+[sub_resource type="Animation" id="Animation_am6jm"]
+resource_name = "Player_2"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerNPC:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(288, 199), Vector2(288, 154)]
+}
+
+[sub_resource type="Animation" id="Animation_vuqid"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerNPC:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(470, 139)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_am6jm"]
+_data = {
+&"Player_1": SubResource("Animation_w0d7f"),
+&"Player_2": SubResource("Animation_am6jm"),
+&"RESET": SubResource("Animation_vuqid")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gdq4e"]
 size = Vector2(14, 1)
 
@@ -533,12 +593,26 @@ shape = SubResource("RectangleShape2D_o7wuv")
 y_sort_enabled = true
 script = ExtResource("25_ojrs4")
 
+[node name="BananaTree3" type="Sprite2D" parent="BananaTree" unique_id=219910127]
+position = Vector2(448, 121)
+texture = ExtResource("25_s03i7")
+region_enabled = true
+region_rect = Rect2(0, 115, 128, 14)
+
 [node name="BananaTree2" type="Sprite2D" parent="BananaTree" unique_id=244048459]
+visible = false
 position = Vector2(448, 124)
 texture = ExtResource("25_s03i7")
 offset = Vector2(0, -60)
 region_enabled = true
 region_rect = Rect2(0, 1, 128, 128)
+
+[node name="BananaSapling" type="Sprite2D" parent="BananaTree" unique_id=546594484]
+visible = false
+modulate = Color(0.735357, 0.735357, 0.735357, 1)
+position = Vector2(449, 116)
+texture = ExtResource("13_4hwl4")
+offset = Vector2(0, 0.5)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="BananaTree" unique_id=1900358962]
 collision_layer = 128
@@ -679,6 +753,50 @@ shape = SubResource("RectangleShape2D_6mmm6")
 [node name="StoryStage21" type="Node2D" parent="." unique_id=640224344]
 script = ExtResource("25_cqrgi")
 
+[node name="Area2D" type="Area2D" parent="StoryStage21" unique_id=962687724]
+position = Vector2(449, 133)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StoryStage21/Area2D" unique_id=1618250791]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_4hwl4")
+
+[node name="Check Button" parent="StoryStage21" unique_id=1275787596 instance=ExtResource("9_42yyb")]
+offset_left = 432.0
+offset_top = 87.0
+offset_right = 464.0
+offset_bottom = 103.0
+text = "Collect"
+
+[node name="StoryStage24" type="Node2D" parent="." unique_id=333291375]
+script = ExtResource("27_a35ia")
+
+[node name="Go Inside" parent="StoryStage24" unique_id=1808375957 instance=ExtResource("9_42yyb")]
+offset_left = 573.0
+offset_top = 114.0
+offset_right = 611.0
+offset_bottom = 130.0
+text = "Go Inside"
+
+[node name="Area2D" type="Area2D" parent="StoryStage24/Go Inside" unique_id=168370280]
+position = Vector2(-577, -129)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StoryStage24/Go Inside/Area2D" unique_id=769661488]
+position = Vector2(594, 178)
+shape = SubResource("RectangleShape2D_6mmm6")
+
+[node name="StoryStage27" type="Node2D" parent="." unique_id=211726869]
+y_sort_enabled = true
+script = ExtResource("28_w0d7f")
+
+[node name="PlayerNPC" parent="StoryStage27" unique_id=2002646070 instance=ExtResource("20_wbtib")]
+position = Vector2(470, 139)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="StoryStage27" unique_id=166785728]
+libraries/ = SubResource("AnimationLibrary_am6jm")
+autoplay = &"Player_1"
+
 [node name="DadNextToTheHouse" type="Node2D" parent="." unique_id=533531886]
 y_sort_enabled = true
 script = ExtResource("11_gdq4e")
@@ -717,4 +835,6 @@ polygon = PackedVector2Array(-815, -350, 1859, -336, 1841, 1042, -723, 1070)
 [connection signal="button_down" from="StoryStage6/Check Button" to="StoryStage6" method="_on_check_button_button_down"]
 [connection signal="pressed" from="StoryStage9/Go Inside" to="StoryStage9" method="_on_go_inside_pressed"]
 [connection signal="pressed" from="StoryStage16/Go Inside" to="StoryStage16" method="_on_go_inside_pressed"]
+[connection signal="button_down" from="StoryStage21/Check Button" to="StoryStage21" method="_on_check_button_button_down"]
+[connection signal="pressed" from="StoryStage24/Go Inside" to="StoryStage24" method="_on_go_inside_pressed"]
 [connection signal="pressed" from="DadNextToTheHouse/Talk Button" to="DadNextToTheHouse" method="_on_talk_button_pressed"]

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d3sw2vmlkhti" path="res://Sprites/Dialoguebox.png" id="4_egdld"]
 [ext_resource type="Script" uid="uid://mrdfrdjrk3u0" path="res://Scripts/save_load_manager.gd" id="4_f1e5s"]
 [ext_resource type="Texture2D" uid="uid://bqalxdbw82ktu" path="res://Sprites/Title and Pausing/Pause.png" id="5_fsfh7"]
-[ext_resource type="Script" uid="uid://68lk0dwrptgx" path="res://Scripts/pause_menu.gd" id="5_u4sjj"]
+[ext_resource type="Script" path="res://Scripts/pause_menu.gd" id="5_u4sjj"]
 [ext_resource type="AudioStream" uid="uid://c60aal23ij34" path="res://Audio/SFX/Player Voice.mp3" id="6_8shei"]
 [ext_resource type="AudioStream" uid="uid://3ut780cbg5cw" path="res://Audio/SFX/Sister Voice.mp3" id="7_lrqlk"]
 [ext_resource type="AudioStream" uid="uid://d3cnjbnrvve6v" path="res://Audio/Music/roaming_outdoor music.mp3" id="7_qdbl6"]

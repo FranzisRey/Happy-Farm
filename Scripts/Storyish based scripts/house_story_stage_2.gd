@@ -61,6 +61,7 @@ func _process(delta):
 						await get_tree().create_timer(.5).timeout
 						GameManager.SetDialog()
 						GameManager.PlayBlackAnim(0)
+						$EatingAudioTrimmed2Sec.play()
 						await get_tree().create_timer(2).timeout
 						OffsetSpriteBy(1)
 						GameManager.PlayBlackAnim(1)

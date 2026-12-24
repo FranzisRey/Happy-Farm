@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b3ippm3ajog2d"]
 
 [ext_resource type="PackedScene" uid="uid://dqc7cco438bky" path="res://Scenes/chicken.tscn" id="1_15ly4"]
-[ext_resource type="Script" uid="uid://dhk8i26e1io53" path="res://Scripts/chicken_scene_manager.gd" id="1_gu056"]
+[ext_resource type="Script" path="res://Scripts/chicken_scene_manager.gd" id="1_gu056"]
 [ext_resource type="Script" uid="uid://4gqx6pijjw2p" path="res://Scripts/cameraZoomResetter.gd" id="1_q1bry"]
 [ext_resource type="Texture2D" uid="uid://x85v4mp8tltj" path="res://Sprites/Chickencoupinterior.png" id="1_wom05"]
 [ext_resource type="Script" uid="uid://bsoylpxrs6u6i" path="res://Scripts/mouse_manager_chicken.gd" id="3_y7by7"]
 [ext_resource type="Texture2D" uid="uid://d4kh30xhtkhc2" path="res://Sprites/Green Day - Basket Case [Official Music Video] (4k Upgrade).png" id="5_qmbwk"]
 [ext_resource type="PackedScene" uid="uid://cxajr2y8ftopq" path="res://Scenes/check_button.tscn" id="7_2e3q7"]
-[ext_resource type="Script" uid="uid://b6be1ucemdi60" path="res://Scripts/egg_remove.gd" id="8_stt8d"]
+[ext_resource type="Script" path="res://Scripts/egg_remove.gd" id="8_stt8d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_15ly4"]
 radius = 1.0

@@ -41,6 +41,8 @@ func _on_done_button_pressed():
 		GameManager.StoryStage = 11
 	elif GameManager.StoryStage == 17:
 		GameManager.StoryStage = 18
+	elif GameManager.StoryStage == 25:
+		GameManager.StoryStage = 26
 	GameManager.ChangeSceneNormal("res://Scenes/Chicken feed.tscn")
 	pass # Replace with function body.
 

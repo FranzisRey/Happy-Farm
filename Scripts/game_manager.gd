@@ -171,7 +171,7 @@ func _process(delta):
 			indoor_music.play()
 		elif _get_tree.get_first_node_in_group("MiniGames") && !rice_minigame_music.playing && !noMusic && !InTransition:
 			rice_minigame_music.play()
-		elif _currentScene.name == "Start Menu" && !main_menu_theme.playing && !noMusic && !InTransition:
+		elif (_currentScene.name == "Start Menu" || _currentScene.name == "Ending Credits") && !main_menu_theme.playing && !noMusic && !InTransition:
 			main_menu_theme.play()
 	
 	
@@ -233,7 +233,8 @@ func _process(delta):
 	
 	
 	
-func PlayBlackAnim(id:int):
+func PlayBlackAnim(id:int, speed:float = 1.0):
+	$CanvasLayer/BlackAnim.speed_scale = speed
 	if id == 0:
 		$CanvasLayer/BlackAnim.play("To_black")
 	else:
